@@ -7,7 +7,7 @@ To make an application, a developer typically has to provide this set of core fu
 
 The DJI UX SDK provides UI elements that have these core functionalities, and hence can be used to speed up development time. Developers can pick and choose which parts of the UX SDK they want to include, exclude and customize. 
 
-With the UX SDK 5 Beta 1 version we are introducing an easy way to customize all the UI elements, as well as extend the base classes to build your own custom widgets. You can see the [UX SDK 5.0 Overview](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/UXSDK-5.0-Overview) to understand the basic concepts used to build the UX SDK and follow the [Sample App Tutorial](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Sample-Application-Tutorial) to get started with the sample code provided.
+With the UX SDK 5 Beta 1 version we are introducing an easy way to customize all the UI elements, as well as extend the base classes to build your own custom widgets. You can see the [UX SDK 5.0 Overview](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/UX-SDK-5.0-Overview) to understand the basic concepts used to build the UX SDK and follow the [Sample App Tutorial](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Sample-Application-Tutorial) to get started with the sample code provided.
 
 The following widgets have been released as a part of the UX SDK version 5 Beta 1 - 
 * [Altitude Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Altitude-Widget)
