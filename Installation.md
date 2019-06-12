@@ -15,7 +15,7 @@ allprojects {
 ```
 dependencies {
   ...
-  implementation 'com.github.dji-sdk:Mobile-UXSDK-Beta-Android:v0.0.1'
+  implementation 'com.github.dji-sdk:Mobile-UXSDK-Beta-Android:v0.1.0'
 }
 ```
 
