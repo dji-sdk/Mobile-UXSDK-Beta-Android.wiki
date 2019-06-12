@@ -1,26 +1,5 @@
 There are various ways this library can be installed and used by developers. 
 
-## Include library as dependency
-If you wish to just use this library without making any modifications to the source code, you can use `jitpack.io` to directly add the dependency to your application using the following steps.
-1. Add the following at the end of your root `build.gradle` under "repositories" -
-```
-allprojects {
-  repositories {
-    ...
-    maven { url 'https://jitpack.io' }
-  }
-}
-```
-2. Add the dependency to your application's `build.gradle` file with the version you want - 
-```
-dependencies {
-  ...
-  implementation 'com.github.dji-sdk:Mobile-UXSDK-Beta-Android:v0.1.0'
-}
-```
-
-More information from `jitpack.io` on how this can be done [here](https://jitpack.io/#dji-sdk/Mobile-UXSDK-Beta-Android). 
-
 ## Include library as a local module
 1. Clone the library using git or download it, and open it in Android Studio.
 1. Modify the source code if and as required.
