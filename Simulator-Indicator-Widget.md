@@ -11,6 +11,30 @@ Simulator Indicator Widget has two states
    android:layout_height="50dp" />
 ```
 
+## Customizations
+
+The widget can be customized by the user to serve their purpose and theme.
+
+### Example
+```xml
+<dji.ux.beta.widget.simulator.SimulatorIndicatorWidget
+        android:id="@+id/widget_simulator_indicator"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="@dimen/topbar_padding"
+        app:uxsdk_simulatorActiveDrawable="@drawable/ic_sim_on"
+        app:uxsdk_simulatorInactiveDrawable="@drawable/ic_sim_off"/>
+```
+
+### Java Example 
+```java
+SimulatorIndicatorWidget simulatorIndicatorWidget = findViewById(R.id.widget_simulator_indicator);
+simulatorIndicatorWidget.setSimulatorInactiveDrawable(getResources().getDrawable(R.drawable.ic_sim_off));
+simulatorIndicatorWidget.setSimulatorActiveDrawable(getResources().getDrawable(R.drawable.ic_sim_on));
+```
+<kbd>[[/images/widgets/simulator/simulator-indicator/ic_simulator_active_custom.png|SimulatorIndicatorWidget|width=50px]]</kbd>
+
+<kbd>[[/images/widgets/simulator/simulator-indicator/ic_simulator_inactive_custom.png|SimulatorIndicatorWidget|width=50px]]</kbd>
 ### Attributes
 <details open> 
 <summary markdown="span">List of the customizable XML attributes</summary>

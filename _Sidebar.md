@@ -18,6 +18,22 @@ UX SDK 5.0 Overview</a>
 <details open> 
 <summary markdown="span"> Widgets </summary>
 
+  * [Auto Exposure Lock](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Auto-Exposure-Lock-Widget)
+  * [Camera Capture](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Capture-Widget)
+    * [Shoot Photo](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Shoot-Photo-Widget)
+    * [Record Video](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Record-Video-Widget)
+  * Camera Config
+    * [Aperture](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-Aperture)
+    * [Exposure Value](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-Exposure-Value-Widget)
+    * [Shutter](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-Shutter-Speed)
+    * [White Balance](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-White-Balance)
+    * [ISO-EI](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-ISO-and-EI)
+    * [Storage](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-Storage-Widget)
+    * [SSD](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Config-SSD-Widget)
+  * [Camera Controls](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Controls-Widget)
+    * [Exposure Mode Settings Indicator](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Exposure-Settings-Indicator-Widget)
+    * [Photo Video Switch](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Photo-Video-Switch-Widget)
+    * [Camera Settings Menu Indicator](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Settings-Menu-Indicator-Widget)
   * [Dashboard](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Dashboard-Widget)
     * [Compass](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Compass-Widget)
     * [Altitude](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Altitude-Widget)
@@ -26,6 +42,9 @@ UX SDK 5.0 Overview</a>
     * [Horizontal Velocity](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Horizontal-Velocity-Widget)
     * [Vertical Velocity](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Vertical-Velocity-Widget)
     * [VPS](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/VPS-Widget)
+  * [Focus Mode](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Focus-Mode)
+  * [FPV](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Widget)
+    * [FPV Interaction](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Interaction-Widget)
   * [Map](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Map-Widget)
   * [Pre-Flight Status](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Pre-Flight-Status-Widget)
   * [Remote Control Signal](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Remote-Control-Signal-Widget)

@@ -44,6 +44,20 @@ The widget can be customized by the user to serve their purpose and theme.
         app:uxsdk_widgetTitleBackground="@color/black_40_percent"
         app:uxsdk_inputBackground="@color/light_gray_300" />
 ```
+
+### Java Example 
+```java
+SimulatorControlWidget simulatorControlWidget = findViewById(R.id.widget_simulator);
+simulatorControlWidget.setBackgroundColor(getResources().getColor(R.color.white));
+simulatorControlWidget.setValueTextColor(getResources().getColor(R.color.red));
+simulatorControlWidget.setLabelTextColor(getResources().getColor(R.color.black));
+simulatorControlWidget.setTitleTextColor(getResources().getColor(R.color.black));
+simulatorControlWidget.setTitleBackground(getResources().getColor(R.color.black_40_percent));
+simulatorControlWidget.setInputBackground(getResources().getColor(R.color.light_gray_300));
+```
+
+
+
 <kbd>[[/images/widgets/simulator/simulator-control/custom_simulator_inactive.png|SimulatorControlWidget|width=300px]]</kbd>  <kbd>[[/images/widgets/simulator/simulator-control/custom_simulator_active.png|SimulatorControlWidget|width=300px]]</kbd>
 
 ### Attributes

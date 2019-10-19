@@ -1,1 +1,1 @@
-_DJI UXSDK Version 5 Beta 1_
+_DJI UXSDK Version 5 Beta 2_
