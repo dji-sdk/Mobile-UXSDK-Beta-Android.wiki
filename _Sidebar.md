@@ -42,6 +42,7 @@ UX SDK 5.0 Overview</a>
     * [Horizontal Velocity](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Horizontal-Velocity-Widget)
     * [Vertical Velocity](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Vertical-Velocity-Widget)
     * [VPS](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/VPS-Widget)
+  * [Focus Exposure Switch](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Focus-Exposure-Switch-Widget)
   * [Focus Mode](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Focus-Mode)
   * [FPV](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Widget)
     * [FPV Interaction](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Interaction-Widget)
