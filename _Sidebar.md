@@ -27,19 +27,15 @@
     * [[List Item Edit Text Button | List-Item-Edit-Text-Button-Widget]]
     * [[List Item Radio Button | List-Item-Radio-Button-Widget]]
   * System Status List
-    * [[eMMC Status | eMMC-Status-List-Item-Widget]] 
     * [[Flight Mode | Flight-Mode-List-Item-Widget]]
     * [[Max Altitude | Max-Altitude-List-Item-Widget]]
-    * [[RC Battery | RC-Battery-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
     * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
-    * [[Travel Mode | Travel-Mode-List-Item-Widget]]
 </details>
 
 <details open> 
 <summary markdown="span"> Widgets </summary>
 
-  * [[AirSense|Airsense-widget]]
   * [[Auto Exposure Lock|Auto-Exposure-Lock-Widget]]
   * [[Battery|Battery-Widget]]
   * [[Camera Capture|Camera-capture-widget]]
@@ -61,7 +57,6 @@
   * [[Dashboard|Dashboard-Widget]]
     * [[Compass|Compass-Widget]]
     * [[Altitude|Altitude-Widget]]
-    * [[AMSL Altitude|AMSL-Altitude-Widget]]
     * [[Distance Home|Distance-Home-Widget]]
     * [[Distance RC|Distance-RC-Widget]]
     * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
