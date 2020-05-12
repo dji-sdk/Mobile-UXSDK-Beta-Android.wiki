@@ -1,10 +1,10 @@
-The widget is a part of the [Camera Controls Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Controls-Widget). Tapping on the widget can be used to open the camera settings menu panel.
+The widget is a part of the [[Camera Controls Widget|Camera-Controls-Widget]]. Tapping on the widget can be used to open the camera settings menu panel.
 
 [[/images/widgets/cameracontrols/camerasettingsmenuindicator/ic_menu.png|Camera Settings Menu Indicator|width=60px]]
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracontrols.camerasettingsindicator.CameraSettingsMenuIndicatorWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.camerasettingsindicator.CameraSettingsMenuIndicatorWidget
      android:id="@+id/widget_camera_control_camera_settings_menu"
      android:layout_width="100dp"
      android:layout_height="100dp"/>
@@ -16,7 +16,7 @@ The widget can be customized by the user to serve their purpose and theme.
 ### Example 
 
 ```xml 
-<dji.ux.beta.widget.cameracontrols.camerasettingsindicator.CameraSettingsMenuIndicatorWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.camerasettingsindicator.CameraSettingsMenuIndicatorWidget
      android:id="@+id/widget_camera_control_camera_settings_menu"
      android:layout_width="100dp"
      android:layout_height="100dp"

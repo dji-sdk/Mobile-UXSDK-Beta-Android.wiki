@@ -1,4 +1,13 @@
-The UX SDK widgets follow the [MVVM pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel). Every widget in the UX SDK has two components: The Widget which represents the View and the WidgetModel which represents the ViewModel. The SDK represents the Model.
+The UXSDK widgets follow the [MVVM pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel). Every widget in the UXSDK has two components: The Widget which represents the View and the WidgetModel which represents the ViewModel. The SDK represents the Model.
+
+## Table of Contents
+* [Widget](#widget)
+* [Widget Model](#widgetmodel)
+* [Data Processors](#dataprocessors)
+* [Global Preferences](#global-preferences)
+* [UXKeys](#uxkeys)
+* [Panels](#panels)
+* [Modules](#modules)
 
 ## Widget
 
@@ -8,11 +17,11 @@ The Widget handles the UI logic. There are two base widget classes that all othe
 
 To create a custom Widget, the class must extend from either FrameLayoutWidget or ConstraintLayoutWidget. These are the methods that need to be overridden:
 
-* `protected abstract void initView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr)` - Invoked after the view is created. This is where the views and the WidgetModel should be initialized.
-* `protected abstract void reactToModelChanges()` - This is where reactions to the data from the WidgetModel should be initialized by calling `addReaction(@NonNull Disposable reaction)`.
-* `public abstract String getIdealDimensionRatioString()` - This should return the ideal dimension ratio as a String in the format "width:height". This can optionally be used in the containing ConstraintLayout as the `layout_constraintDimensionRatio` attribute for fixed-ratio widgets.
+* `void initView(@NonNull Context context, @Nullable AttributeSet attrs, int defStyleAttr)` - Invoked after the view is created. This is where the views and the WidgetModel should be initialized.
+* `void reactToModelChanges()` - This is where reactions to the data from the WidgetModel should be initialized by calling `addReaction(@NonNull Disposable reaction)`.
+* `String getIdealDimensionRatioString()` - This returns the ideal dimension ratio as a String in the format "width:height". This can optionally be used in the containing ConstraintLayout as the `layout_constraintDimensionRatio` attribute for fixed-ratio widgets.
 
-To initialize the WidgetModel, the WidgetModel's `setup()` method must be called at the beginning of the Widget's lifecycle in order for the WidgetModel to start processing data. Similarly, the `cleanup()` method must be called at the end of the Widget's lifecycle in order for the WidgetModel to stop processing data.
+The WidgetModel's `setup()` method must be called at the beginning of the Widget's lifecycle in order for the WidgetModel to start processing data. Similarly, the `cleanup()` method must be called at the end of the Widget's lifecycle in order for the WidgetModel to stop processing data.
 
 ```java
 public class MyWidget extends FrameLayoutWidget {
@@ -41,7 +50,7 @@ public class MyWidget extends FrameLayoutWidget {
 
 ### APIs
 <details> 
-<summary markdown="span">List of the APIs</summary>
+<summary markdown="span">List of the Widget APIs</summary>
 
 * `protected void addDisposable(@NonNull Disposable disposable)` - Add a disposable which is automatically disposed with the view's lifecycle.
 * `protected void addReaction(@NonNull Disposable reaction)` - Add a reaction which is automatically disposed with the view's lifecycle.
@@ -56,9 +65,9 @@ The WidgetModel gets the data from the SDK and handles the business logic which 
 
 To create a custom WidgetModel, the class must extend the base WidgetModel class. These are the methods that need to be overridden:
 
-* `protected abstract void inSetup()` - This is where keys should be initialized and bound to data processors by calling `bindDataProcessor(@NonNull DJIKey key, @NonNull DataProcessor<?> dataProcessor)`
-* `protected abstract void inCleanup()` - If the widget needs to do any cleanup to avoid memory leaks, it should be done here.
-* `protected abstract void updateStates()` - This method is called every time a data processor is updated with a new value. 
+* `void inSetup()` - This is where keys should be initialized and bound to data processors by calling `bindDataProcessor(@NonNull DJIKey key, @NonNull DataProcessor<?> dataProcessor)`
+* `void inCleanup()` - If the widget needs to do any cleanup to avoid memory leaks, it should be done here.
+* `void updateStates()` - This method is called every time a data processor is updated with a new value. 
 
 ```java
 public class MyWidgetModel extends WidgetModel {
@@ -88,10 +97,10 @@ public class MyWidgetModel extends WidgetModel {
 
 ### APIs
 <details> 
-<summary markdown="span">List of the APIs</summary>
+<summary markdown="span">List of the WidgetModel APIs</summary>
 
-* `public void setup()` - Set up the widget model by initializing all the required resources. This must be called by the Widget in the beginning of its lifecycle, for example in `onAttachedToWindow`, in order for the WidgetModel to start processing data.
-* `public void cleanup()` - Clean up the widget model by destroying all the resources used. This must be called by the Widget in the end of its lifecycle, for example in `onDetachedFromWindow`, in order for the WidgetModel to stop processing data.
+* `public void setup()` - Set up the widget model by initializing all the required resources. This must be called by the Widget in the beginning of its lifecycle, for example in `onAttachedToWindow`, to start processing data in the WidgetModel.
+* `public void cleanup()` - Clean up the widget model by destroying all the resources used. This must be called by the Widget at the end of its lifecycle, for example in `onDetachedFromWindow`, to stop processing data in the WidgetModel.
 * `public Flowable<Boolean> getProductConnection()` - Get the product connection status in the form of a flowable which emits true if connected, and false otherwise.
 * `protected void addDisposable(@NonNull Disposable disposable)` - Add a disposable which is automatically disposed with the model's lifecycle.
 * `protected void bindDataProcessor(@NonNull DJIKey key, @NonNull DataProcessor<?> dataProcessor)` - Bind the given DJIKey to the given data processor. This data processor will be invoked with every update to the key.
@@ -141,26 +150,25 @@ private void convertValueByUnit(float altitude) {
 
 ## Global Preferences
 
-Global Preferences are values stored locally that should persist across app restarts. The UX SDK has an interface to manage all the global preferences called the GlobalPreferencesInterface. This includes all the get and set methods for the functions that need to be stored under the global preferences and be available across app restarts. The UX SDK has a default implementation of the GlobalPreferencesInterface called DefaultGlobalPreferences. The user has the option to implement the interface in a custom way or use the internal DefaultGlobalPreferences implementation to initialize the GlobalPreferencesManager. Once the GlobalPreferencesManager is initialized, the corresponding interface will be used by all the widgets that use the methods in the GlobalPreferencesInterface.
+Global Preferences are values stored locally that should persist across app restarts. The UXSDK has an interface to manage all the global preferences called the GlobalPreferencesInterface. This includes all the get and set methods for the functions that need to be stored under the global preferences and be available across app restarts. The UXSDK has a default implementation of the GlobalPreferencesInterface called DefaultGlobalPreferences. The user has the option to implement the interface in a custom way or use the internal DefaultGlobalPreferences implementation to initialize the GlobalPreferencesManager. Once the GlobalPreferencesManager is initialized, the corresponding interface will be used by all the widgets that use the methods in the GlobalPreferencesInterface.
 
-The GlobalPreferencesManager must be initialized in the containing Activity before initializing the widgets with either the default implementation or a custom implementation. If this is not done, no global preferences will take effect or persist across app restarts and the widgets will only use the default values for all the functionality included under the GlobalPreferencesInterface.
+The GlobalPreferencesManager must be initialized in the base Application before initializing the widgets with either the default implementation or a custom implementation. If this is not done, no global preferences will take effect or persist across app restarts and the widgets will only use the default values for all the functionality included under the GlobalPreferencesInterface.
 
 ```java
-public class MainActivity extends Activity {
+public class SampleApplication extends MultiDexApplication {
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    public void onCreate() {
+        super.onCreate();
         //For the global preferences to take effect, this must be done before the widgets are initialized
         //If this is not done, no global preferences will take effect or persist across app restarts
         GlobalPreferencesManager.initialize(new DefaultGlobalPreferences(this));
-        setContentView(R.layout.activity_main);
     }
 }
 ```
 
 ## UXKeys
 
-We have extended the [SDK's Keyed Interface](https://github.com/dji-sdk/Mobile-SDK-Android/blob/master/docs/README-KeyedInterface.md) into UX SDK. These UXKeys can be used the same way as DJIKeys from the SDK.
+We have extended the [SDK's Keyed Interface](https://github.com/dji-sdk/Mobile-SDK-Android/blob/master/docs/README-KeyedInterface.md) into UXSDK. These UXKeys can be used the same way as DJIKeys from the SDK.
 
 ### GlobalPreferenceKeys
 
@@ -238,3 +246,10 @@ public final class CameraKeys extends UXKeys {
 
 }
 ```
+
+### Panels
+Panels are a cluster of widgets designed to contain collections of widgets. The panel types available for use are Bar, Toolbar, and List.
+See [[Panel Widget|Panel-Widget]] for more information on the Panel architecture.
+
+### Modules
+UX SDK 5 Beta is split into multiple modules. See [[UX SDK Modules Wiki |UX-SDK-Modules]].

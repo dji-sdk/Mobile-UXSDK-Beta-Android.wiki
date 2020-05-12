@@ -15,7 +15,7 @@ When the widget is long pressed then dragged, the gimbal controls will appear an
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.fpv.interaction.FPVInteractionWidget
+<dji.ux.beta.core.widget.fpv.interaction.FPVInteractionWidget
         android:id="@+id/widget_fpv_interaction"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -29,7 +29,7 @@ Each of the images displayed can be customized to match the style of the user's 
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.fpv.interaction.FPVInteractionWidget
+<dji.ux.beta.core.widget.fpv.interaction.FPVInteractionWidget
     android:id="@+id/widget_fpv"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

@@ -8,7 +8,7 @@ This widget can be used to switch between Shoot Photo Mode and Record Video Mode
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
      android:id="@+id/widget_camera_control_photo_video_switch"
      android:layout_width="100dp"
      android:layout_height="100dp"/>
@@ -20,7 +20,7 @@ The widget can be customized by the user to serve their purpose and theme.
 ### Example
 
 ```xml
-<dji.ux.beta.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
      android:id="@+id/widget_camera_control_photo_video_switch"
      app:photoModeIcon="@drawable/ic_custom_photo_mode"
      app:videoModeIcon="@drawable/ic_custom_video_mode"

@@ -1,13 +1,11 @@
 The distance RC widget shows the distance between the current location of the aircraft and the location of the RC (pilot). 
 This widget uses the unit set in the global preferences and the UNIT_TYPE UXKey and defaults to meters.
 
-Note: You must have the Remote Controller GPS module connected to the remote controller for this widget to be active.
-
 [[/images/widgets/distancerc/distanceRC.gif|DistanceRCWidget|width=372px|height=80px]]
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.distancerc.DistanceRCWidget
+<dji.ux.beta.core.widget.distancerc.DistanceRCWidget
     android:id="@+id/widget_distance_rc"
     android:layout_width="284dp"
     android:layout_height="64dp"/>
@@ -19,7 +17,7 @@ The UI elements can be customized to match the style of the user's application.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.distancerc.DistanceRCWidget
+<dji.ux.beta.core.widget.distancerc.DistanceRCWidget
     android:id="@+id/widget_distance_rc"
     android:layout_width="284dp"
     android:layout_height="64dp"

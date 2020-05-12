@@ -5,7 +5,7 @@ and the UNIT_TYPE UXKey and defaults to meters per second.
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.horizontalvelocity.HorizontalVelocityWidget
+<dji.ux.beta.core.widget.horizontalvelocity.HorizontalVelocityWidget
     android:id="@+id/widget_horizontal_velocity"
     android:layout_width="284dp"
     android:layout_height="64dp"/>
@@ -17,7 +17,7 @@ The UI elements can be customized to match the style of the user's application.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.horizontalvelocity.HorizontalVelocityWidget
+<dji.ux.beta.core.widget.horizontalvelocity.HorizontalVelocityWidget
     android:id="@+id/widget_horizontal_velocity"
     android:layout_width="284dp"
     android:layout_height="64dp"

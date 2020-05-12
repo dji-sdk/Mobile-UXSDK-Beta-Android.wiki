@@ -14,7 +14,7 @@ The following image displays the various states of the widget.
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.cameraconfig.storage.CameraConfigStorageWidget
+<dji.ux.beta.visualcamera.widget.cameraconfig.storage.CameraConfigStorageWidget
         android:id="@+id/widget_camera_config_storage"
         android:layout_width="wrap_content"
         android:layout_height="50dp" />
@@ -25,7 +25,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.cameraconfig.storage.CameraConfigStorageWidget
+<dji.ux.beta.visualcamera.widget.cameraconfig.storage.CameraConfigStorageWidget
         android:id="@+id/widget_camera_config_storage"
         android:layout_width="wrap_content"
         android:layout_height="50dp"

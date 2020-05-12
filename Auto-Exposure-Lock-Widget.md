@@ -5,7 +5,7 @@ Tapping on the widget will engage/disengage the exposure lock. The widget has tw
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.autoexposurelock.AutoExposureLockWidget
+<dji.ux.beta.cameracore.widget.autoexposurelock.AutoExposureLockWidget
         android:id="@+id/widget_auto_exposure_lock"
         android:layout_width="50dp"
         android:layout_height="50dp"/>
@@ -16,7 +16,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.autoexposurelock.AutoExposureLockWidget
+<dji.ux.beta.cameracore.widget.autoexposurelock.AutoExposureLockWidget
         android:id="@+id/widget_auto_exposure_lock"
         android:layout_width="50dp"
         android:layout_height="50dp"

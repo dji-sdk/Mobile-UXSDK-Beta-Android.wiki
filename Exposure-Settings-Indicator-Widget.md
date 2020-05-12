@@ -11,7 +11,7 @@ This widget displays the camera exposure mode. Tapping on the widget can be used
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracontrols.exposuresettingsindicator.ExposureSettingsIndicatorWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.exposuresettingsindicator.ExposureSettingsIndicatorWidget
      android:id="@+id/widget_camera_control_camera_exposure_settings"
      android:layout_width="100dp"
      android:layout_height="100dp"/>
@@ -23,7 +23,7 @@ The widget can be customized by the user to serve their purpose and theme.
 ### Example 
 
 ```xml 
-<dji.ux.beta.widget.cameracontrols.exposuresettingsindicator.ExposureSettingsIndicatorWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.exposuresettingsindicator.ExposureSettingsIndicatorWidget
      android:id="@+id/widget_camera_control_camera_exposure_settings"
      android:layout_width="100dp"
      android:layout_height="100dp"

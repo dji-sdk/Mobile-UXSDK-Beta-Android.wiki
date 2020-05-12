@@ -1,6 +1,6 @@
 This widget can be used to switch the Control Mode between focus and exposure.
- * When in focus mode the [FPV Interaction Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Interaction-Widget) will help change the focus point
- * When in exposure mode the [FPV Interaction Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Interaction-Widget) will help change exposure/metering.
+ * When in focus mode the [[FPV Interaction Widget|FPV-Interaction-Widget]] will help change the focus point
+ * When in exposure mode the [[FPV Interaction Widget|FPV-Interaction-Widget]] will help change exposure/metering.
 
 There are three states of the widget based on Control Mode. Tapping the widget will toggle between focus mode and exposure mode. 
 
@@ -10,7 +10,7 @@ There are three states of the widget based on Control Mode. Tapping the widget w
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.focusexposureswitch.FocusExposureSwitchWidget
+<dji.ux.beta.cameracore.widget.focusexposureswitch.FocusExposureSwitchWidget
        android:id="@+id/widget_focus_exposure_switch"
        android:layout_width="50dp"
        android:layout_height="50dp"/>
@@ -21,7 +21,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.focusexposureswitch.FocusExposureSwitchWidget
+<dji.ux.beta.cameracore.widget.focusexposureswitch.FocusExposureSwitchWidget
        android:id="@+id/widget_focus_exposure_switch"
        android:layout_width="50dp"
        android:layout_height="50dp"

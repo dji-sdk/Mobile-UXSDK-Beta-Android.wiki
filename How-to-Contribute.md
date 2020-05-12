@@ -1,7 +1,7 @@
 Our aim is to continue to update the DJI UX SDK, making it easier and better to use. Further development of DJI UX SDK will now be done in this open sourced repository on GitHub, and we look forward to contributions from the community. We hope this document makes the process for contributing clear and answers some questions that you might have.
 
 ## Code of Conduct
-We are committed to providing an inspiring and welcoming community for everyone. In order to do this, we expect everyone who participates to honor our [code of conduct](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Code-of-Conduct).
+We are committed to providing an inspiring and welcoming community for everyone. In order to do this, we expect everyone who participates to honor our [[code of conduct|Code-of-Conduct]].
 
 ## Development
 All work on the existing open source code in the Android UX SDK happens directly on GitHub. Both core team members and external contributors send pull requests for bugs and improvements which go through the same review process. 
@@ -10,10 +10,10 @@ For bigger changes like adding a feature or changing a public API, we recommend 
 
 The core team members may add additional features at their discretion after an internal review. 
 
-_**Note:** The core team is already working on the legacy widgets and panels that are present in UX SDK 4.10._
+_**Note:** The core team is already working on the legacy widgets and panels that are present in UXSDK 4.12._
 
 ## Code Style Guide
-All contributors must follow this [style guide](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Code-Style-Guide).
+All contributors must follow this [[style guide|Code-Style-Guide]].
 
 ## Branch Organization
 We will keep the master branch up to date, with tests passing at all times. When making any changes, we recommend that you start with the latest version of the master branch.

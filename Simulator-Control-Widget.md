@@ -20,7 +20,7 @@ User can store configurations to be used as presets.
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.simulator.SimulatorControlWidget
+<dji.ux.beta.training.widget.simulatorcontrol.SimulatorControlWidget
    android:id="@+id/widget_simulator"
    android:layout_width="300dp"
    android:layout_height="match_parent"/>
@@ -28,35 +28,22 @@ User can store configurations to be used as presets.
 
 ## Customizations
 
-The widget can be customized by the user to serve their purpose and theme.
+The UI elements can be customized to match the style of the user's application. The customizations can be done using attributes in XML or programmatically using the APIs.
 
-### Example
+### XML Example
 ```xml
-<dji.ux.beta.widget.simulator.SimulatorControlWidget
+<dji.ux.beta.training.widget.simulatorcontrol.SimulatorControlWidget
         android:id="@+id/widget_simulator"
         android:layout_width="300dp"
         android:layout_height="match_parent"
-        android:background="@color/white"
-        app:uxsdk_valueTextColor="@color/red"
+        android:background="@color/gray"
+        app:uxsdk_valueTextColor="@color/green"
         app:uxsdk_labelsTextColor="@color/black"
         app:uxsdk_widgetTitleTextColor="@color/black"
         app:uxsdk_headerTextColor="@color/blue"
-        app:uxsdk_widgetTitleBackground="@color/black_40_percent"
-        app:uxsdk_inputBackground="@color/light_gray_300" />
+        app:uxsdk_widgetTitleBackground="@drawable/uxsdk_selector_button_background"
+        app:uxsdk_inputBackground="@drawable/uxsdk_background_rounded_edit_text" />
 ```
-
-### Java Example 
-```java
-SimulatorControlWidget simulatorControlWidget = findViewById(R.id.widget_simulator);
-simulatorControlWidget.setBackgroundColor(getResources().getColor(R.color.white));
-simulatorControlWidget.setValueTextColor(getResources().getColor(R.color.red));
-simulatorControlWidget.setLabelTextColor(getResources().getColor(R.color.black));
-simulatorControlWidget.setTitleTextColor(getResources().getColor(R.color.black));
-simulatorControlWidget.setTitleBackground(getResources().getColor(R.color.black_40_percent));
-simulatorControlWidget.setInputBackground(getResources().getColor(R.color.light_gray_300));
-```
-
-
 
 <kbd>[[/images/widgets/simulator/simulator-control/custom_simulator_inactive.png|SimulatorControlWidget|width=300px]]</kbd>  <kbd>[[/images/widgets/simulator/simulator-control/custom_simulator_active.png|SimulatorControlWidget|width=300px]]</kbd>
 
@@ -74,7 +61,6 @@ simulatorControlWidget.setInputBackground(getResources().getColor(R.color.light_
 * `uxsdk_headerTextSize` - The size of the text in section headers
 * `uxsdk_headerTextColor` - The color of the text in section headers
 * `uxsdk_headerBackground` - The background of the text in section headers
-
 * `uxsdk_labelsTextAppearance` - The appearance of the text in label in each row
 * `uxsdk_labelsTextSize` - The size of the text in label in each row
 * `uxsdk_labelsTextColor` - The color of the text in label in each row
@@ -94,81 +80,96 @@ simulatorControlWidget.setInputBackground(getResources().getColor(R.color.light_
 </details>
 
 
+### Java Example 
+```java
+SimulatorControlWidget simulatorControlWidget = findViewById(R.id.widget_simulator);
+simulatorControlWidget.setBackgroundColor(getResources().getColor(R.color.gray));
+simulatorControlWidget.setValueTextColor(getResources().getColor(R.color.green));
+simulatorControlWidget.setLabelTextColor(getResources().getColor(R.color.black));
+simulatorControlWidget.setTitleTextColor(getResources().getColor(R.color.black));
+simulatorControlWidget.setTitleBackground(getResources().getDrawable(R.drawable.uxsdk_selector_button_background));
+simulatorControlWidget.setInputBackground(getResources().getDrawable(R.drawable.uxsdk_background_rounded_edit_text));
+```
+
+### Kotlin Example 
+```kotlin
+val simulatorControlWidget: SimulatorControlWidget = findViewById(R.id.widget_simulator)
+simulatorControlWidget.backgroundColor = resources.getColor(R.color.gray)
+simulatorControlWidget.valueTextColor = resources.getColor(R.color.green)
+simulatorControlWidget.labelTextColor = resources.getColor(R.color.black)
+simulatorControlWidget.titleTextColor = resources.getColor(R.color.black)
+simulatorControlWidget.titleBackground = resources.getDrawable(R.drawable.uxsdk_selector_button_background)
+simulatorControlWidget.inputBackground = resources.getDrawable(R.drawable.uxsdk_background_rounded_edit_text)
+```
+
 ### APIs
 <details>
 <summary markdown="span">List of the customization APIs</summary>
 
-* `public void setWorldPositionSectionVisibility(boolean isVisible)` - show hide world position section when simulator is active
-* `public boolean isWorldPositionSectionVisible()` - check if the world position section is visible when simulator is active
-* `public void setAircraftSectionVisibility(boolean isVisible)` - show hide aircraft section when simulator is active
-* `public boolean isAircraftSectionVisible()` - check if the aircraft section is visible when simulator is active
-* `public void setAttitudeSectionVisibility(boolean isVisible)` - show hide attitude section when simulator is active
-* `public boolean isAttitudeSectionVisible()` - check if the attitude section is visible when simulator is active
-* `public void setWindSectionVisibility(boolean isVisible)` - show hide wind simulation section when simulator is active
-* `public boolean isWindSectionVisible()` - check if the wind section is visible when simulator is active
-* `public void setTitleBackground(@DrawableRes int resourceId)` - set background to the widget title
-* `public void setTitleBackground(@Nullable Drawable drawable)` - set background to the widget title
-* `@Nullable public Drawable getTitleBackground()` - get background of the widget title
-* `public void setSimulatorActiveIcon(@DrawableRes int simulatorActiveIcon)` - set icon for when simulator is active
-* `public void setSimulatorActiveIcon(@NonNull Drawable drawable)` set icon for when simulator is active
-* `@Nullable public Drawable getSimulatorActiveDrawable()` get icon for when simulator is active
-* `public void setSimulatorInactiveIcon(@DrawableRes int inactiveSimulatorIcon)` set icon for when simulator is inactive
-* `public void setSimulatorInactiveIcon(@NonNull Drawable drawable)` - set icon for when simulator is inactive
-* `@Nullable public Drawable getSimulatorInactiveDrawable()` - get icon for when simulator is inactive
-* `public void setTitleTextColor(@NonNull ColorStateList colorStateList)` - set the color state list for widget title text
-* `public void setTitleTextColor(@ColorInt int color)` - set the color of the widget title text
-* `@Nullable public ColorStateList getTitleTextColors()` - get the current color state list of widget title text
-* `@ColorInt public int getTitleTextColor()` - get the current text color of widget title text
-* `public void setTitleTextAppearance(@StyleRes int textAppearance)` - set the text appearance of the widget title text
-* `public void setTitleTextSize(@Dimension float textSize)` - set the text size of widget title
-* `@Dimension public float getTitleTextSize()` - get text size of the widget title
-* `public void setValueTextColor(@NonNull ColorStateList colorStateList)` - set color state list for text of all value fields
-* `public void setValueTextColor(@ColorInt int color)` - set text color of all value fields
-* `@ColorInt public int getValueTextColor()` - get text color used for value fields
-* `public void setValueTextAppearance(@StyleRes int textAppearance)` - set text appearance of value fields
-* `public void setValueTextSize(@Dimension float textSize)` - set the text size of value fields 
-* `@Dimension public float getValueTextSize()` - get the text size of value fields
-* `public void setValueBackground(@DrawableRes int resourceId)` - set the background of value fields
-* `public void setValueBackground(@Nullable Drawable drawable)` - set the background of value fields
-* `@Nullable public Drawable getValueBackground()` - get the background of value fields
-* `public void setLabelTextColor(@NonNull ColorStateList colorStateList)` - set text color state list of all label fields
-* `public void setLabelTextColor(@ColorInt int color)` - set text color of all the label fields
-* `@Nullable public ColorStateList getLabelTextColors()` - get color state list of label fields
-* `@ColorInt public int getLabelTextColor()` - get the text color of label
-* `public void setLabelTextSize(@Dimension float textSize)` - set text size of label fields
-* `@Dimension public float getLabelTextSize()` - get text size of label
-* `public void setLabelTextAppearance(@StyleRes int textAppearance)` - set text appearance of label fields
-* `public void setLabelBackground(@Nullable Drawable drawable)` - set the background of label fields
-* `public void setLabelBackground(@DrawableRes int resourceId)` - set the background of label fields
-* `@Nullable public Drawable getLabelBackground()` - get the background of label fields
-* `public void setInputTextColor(@NonNull ColorStateList colorStateList)` - set color state list for input fields
-* `public void setInputTextColor(@ColorInt int color)` - set text color for input fields
-* `@Nullable public ColorStateList getInputTextColors()` - get color state list of input fields
-* `@ColorInt public int getInputTextColor()` - get text color of input fields
-* `public void setInputTextAppearance(@StyleRes int textAppearance)` - set text apperance of input fields
-* `public void setInputBackground(@DrawableRes int resourceId)` - set the background of input fields
-* `public void setInputBackground(@Nullable Drawable drawable)` - set the background of input fields
-* `@Nullable public Drawable getInputBackground()` - get the background of the input fields
-* `public void setInputTextSize(@Dimension float textSize)` - set text size of input fields
-* `@Dimension public float getInputTextSize()` - get text size of input fields
-* `public void setButtonTextColor(@NonNull ColorStateList colorStateList)` - set text color state list of buttons
-* `public void setButtonTextColor(@ColorInt int color)` - set text color of button text
-* `@Nullable public ColorStateList getButtonTextColors()` - get color state list of buttons
-* `@ColorInt public getButtonTextColor()` - get text color of buttons
-* `public void setButtonTextSize(@Dimension float textSize)` - set text size of buttons 
-* `@Dimension public float getButtonTextSize()` - get text size of buttons
-* `public void setButtonTextAppearance(@StyleRes int textAppearance)` - set text appearance of buttons
-* `public void setButtonBackground(@DrawableRes int resourceId)` - set background of buttons
-* `public void setButtonBackground(@Nullable Drawable drawable)` - set background of buttons
-* `@Nullable public Drawable getButtonBackground()` - get background of buttons
-* `public void setHeaderTextColor(@NonNull ColorStateList colorStateList)` - set color state list for header fields text
-* `public void setHeaderTextColor(@ColorInt int color)` - set  text color of header fields text
-* `@Nullable public ColorStateList getHeaderTextColors()` - get color state list of header fields 
-* `@ColorInt public int getHeaderTextColor()` - get text color of header fields
-* `public void setHeaderTextSize(@Dimension float textSize)` - set text size of header fields
-* `@Dimension public float getHeaderTextSize()` - get text size of header fields
-* `public void setHeaderTextAppearance(@StyleRes int textAppearance)` - set text appearance of header fields
-* `public void setHeaderBackground(@DrawableRes int resourceId)` - set background of header fields
-* `public void setHeaderBackground(@Nullable Drawable drawable)` - set background of header fields
-* `@Nullable public Drawable getHeaderBackground()` - get background of header fields
+* `var worldPositionSectionVisible: Boolean` - Visibility of the world position section.
+* `var attitudeSectionVisible: Boolean` - Visibility of the attitude section.
+* `var aircraftStatusSectionVisible: Boolean` - Visibility of the aircraft status section.
+* `var windSectionVisible: Boolean` - Visibility of the wind section.
+* `var simulatorActiveIcon: Drawable?` - Icon when simulator is active.
+* `fun setSimulatorActiveIcon(@DrawableRes resourceId: Int)` - set icon for when simulator is active.
+* `var simulatorInactiveIcon: Drawable?` - Icon when simulator is inactive.
+* `fun setSimulatorInactiveIcon(@DrawableRes resourceId: Int)` set icon for when simulator is inactive.
+* `var titleBackground: Drawable?` - Background to the widget title.
+* `fun setTitleBackground(@DrawableRes resourceId: Int)` - Set background to the widget title.
+* `var titleTextColors: ColorStateList?` - Color state list for widget title text.
+* `var titleTextColor: Int` - Color of the widget title text.
+* `var titleTextSize: Float` - Size of the widget title text.
+* `fun setTitleTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the widget title text.
+* `var valueBackground: Drawable?` - Background for the value fields.
+* `fun setValueBackground(@DrawableRes resourceId: Int)` - Set background to the value fields.
+* `var valueTextColors: ColorStateList?` - Color state list for the value fields.
+* `var valueTextColor: Int` - Color of the value fields text.
+* `var valueTextSize: Float` - Size of the value fields text.
+* `fun setValueTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the value fields text.
+* `var labelBackground: Drawable?` - Background for the label fields.
+* `fun setLabelBackground(@DrawableRes resourceId: Int)` - Set background to the label fields.
+* `var labelTextColors: ColorStateList?` - Color state list for the label fields.
+* `var labelTextColor: Int` - Color of the label fields text.
+* `var labelTextSize: Float` - Size of the label fields text.
+* `fun setLabelTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the label fields text.
+* `var inputBackground: Drawable?` - Background to the input fields text.
+* `fun setInputBackground(@DrawableRes resourceId: Int)` - Set background to the input fields text.
+* `var inputTextColors: ColorStateList?` - Color state list for the input fields text.
+* `var inputTextColor: Int` - Color of the input fields text.
+* `var inputTextSize: Float` - Size of the input fields text.
+* `fun setInputTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the input fields text.
+* `var headerBackground: Drawable?` - Background to the header fields text.
+* `fun setHeaderBackground(@DrawableRes resourceId: Int)` - Set background to the header fields text.
+* `var headerTextColors: ColorStateList?` - Color state list for the header fields text.
+* `var headerTextColor: Int` - Color of the header fields text.
+* `var headerTextSize: Float` - Size of the header fields text.
+* `fun setHeaderTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the header fields text.
+* `var buttonBackground: Drawable?` - Background to the buttons.
+* `fun setButtonBackground(@DrawableRes resourceId: Int)` - Set background to the buttons.
+* `var buttonTextColors: ColorStateList?` - Color state list for the buttons.
+* `var buttonTextColor: Int` - Color of the buttons.
+* `var buttonTextSize: Float` - Size of the buttons.
+* `fun setButtonTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the buttons.
+
 </details>
+
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. 
+The Remote Controller Signal widget provides two types of hooks
+1. `SimulatorControlWidgetState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : SimulatorControlWidgetState()` - Event when product is connected or disconnected.
+   * `data class SimulatorStateUpdated(val simulatorState: SimulatorState) : SimulatorControlWidgetState()` - Event when simulator state is updated.
+   * `data class SimulatorActiveUpdated(val isActive: Boolean) : SimulatorControlWidgetState()` - Event when simulator toggles between active and inactive state.
+   * `data class SimulatorWindDataUpdated(val windData: SimulatorWindData) : SimulatorControlWidgetState()` - Event when simulator wind data is updated.
+
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<SimulatorControlWidgetState>`
+
+2. `SimulatorControlWidgetUIUpdate` - Provides hooks in events related to user interaction with the widget.
+   * `data class VisibilityToggled(val isVisible: Boolean) : SimulatorControlWidgetUIUpdate()` - Event when the visibility of the simulator control widget is toggled.
+   * `object LoadPresetTap : SimulatorControlWidgetUIUpdate()` - Event when the load preset button is tapped.
+   * `object SavePresetTap : SimulatorControlWidgetUIUpdate()` - Event when the save preset button is tapped.
+   * `data class SimulatorSwitchTap(val isChecked: Boolean) : SimulatorControlWidgetUIUpdate()` - Event when the user taps the toggle to switch between simulator active and inactive state.
+   * `data class SimulatorWindChangeTap(@IntRange(from = 0, to = 2) val windDirection: Int, val isPositive: Boolean) : SimulatorControlWidgetUIUpdate()` - Update when simulator wind variation buttons are tapped. Wind direction can be deternmined as `0 - X`, `1 - Y` and `2 - Z`. 
+ 
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<SimulatorControlWidgetUIUpdate>`

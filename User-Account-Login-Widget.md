@@ -10,7 +10,7 @@ The widget will display the current DJI account login state. It can be used to s
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.useraccount.UserAccountLoginWidget
+<dji.ux.beta.core.widget.useraccount.UserAccountLoginWidget
         android:id="@+id/widget_user_login"
         android:layout_width="200dp"
         android:layout_height="50dp"/>
@@ -25,7 +25,7 @@ Tapping the widget while in logged in state will log out the user.
 The widget offers lot of customizations based on how elaborate its use is. User can decide to show/hide parts of the widget based on UserAccountState. 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.useraccount.UserAccountLoginWidget
+<dji.ux.beta.core.widget.useraccount.UserAccountLoginWidget
         android:id="@+id/widget_user_login"
         android:layout_width="200dp"
         android:layout_height="35dp"
@@ -35,7 +35,7 @@ The widget offers lot of customizations based on how elaborate its use is. User 
 [[/images/widgets/useraccountlogin/c1_logged_in.png|UserAccountLoginWidget|width=300px]] [[/images/widgets/useraccountlogin/c1_logged_out.png|UserAccountLoginWidget|width=300px]]
 
 ```xml
- <dji.ux.beta.widget.useraccount.UserAccountLoginWidget
+ <dji.ux.beta.core.widget.useraccount.UserAccountLoginWidget
         android:id="@+id/widget_user_login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

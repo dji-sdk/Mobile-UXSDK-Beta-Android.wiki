@@ -15,21 +15,21 @@ This widget also contains an instance of FPVInteractionWidget.
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.fpv.FPVWidget
+<dji.ux.beta.core.widget.fpv.FPVWidget
         android:id="@+id/widget_fpv"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 ```
 
 ### APIs
-* `@NonNull public FPVInteractionWidget getFPVInteractionWidget()` - Gets the [FPV Interaction Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/FPV-Interaction-Widget) that is contained within the FPV Widget
+* `@NonNull public FPVInteractionWidget getFPVInteractionWidget()` - Gets the [[FPV Interaction Widget|FPV-Interaction-Widget]] that is contained within the FPV Widget
 
 ## Customizations
 Each of the overlays can be enabled or disabled, and can be customized to match the style of the user's application. The FPVInteractionWidget can also be disabled or customized.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.fpv.FPVWidget
+<dji.ux.beta.core.widget.fpv.FPVWidget
     android:id="@+id/widget_fpv"
     android:layout_width="match_parent"
     android:layout_height="match_parent"

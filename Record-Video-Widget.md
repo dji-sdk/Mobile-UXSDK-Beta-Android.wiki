@@ -14,7 +14,7 @@ Mavic 2 Pro has a Hasselblad camera. The widget will also indicate when the Mavi
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracapture.recordvideo.RecordVideoWidget
+<dji.ux.beta.cameracore.widget.cameracapture.recordvideo.RecordVideoWidget
         android:id="@+id/widget_record"
         android:layout_width="80dp"
         android:layout_height="80dp"/>
@@ -26,7 +26,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.cameracapture.recordvideo.RecordVideoWidget
+<dji.ux.beta.cameracore.widget.cameracapture.recordvideo.RecordVideoWidget
         android:id="@+id/widget_record"
         android:layout_width="80dp"
         android:layout_height="80dp"

@@ -1,11 +1,11 @@
-The camera controls widget is a compound widget that aggregates the functionality related to the camera. [Camera Settings Menu Indicator Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Settings-Menu-Indicator-Widget), [Photo Video Switch Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Photo-Video-Switch-Widget), [Camera Capture Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Camera-Capture-Widget) and [Exposure Settings Indicator Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Exposure-Settings-Indicator-Widget).
+The camera controls widget is a compound widget that aggregates the functionality related to the camera. [[Camera Settings Menu Indicator Widget|Camera-Settings-Menu-Indicator-Widget]], [[Photo Video Switch Widget|Photo-Video-Switch-Widget]], [[Camera Capture Widget|Camera-Capture-Widget]] and [[Exposure Settings Indicator Widget|Exposure-Settings-Indicator-Widget]].
 
 [[/images/widgets/cameracontrols/ic_camera_controls_shoot_photo.png|Camera Capture|width=100px]]
 [[/images/widgets/cameracontrols/ic_camera_controls_record_video.png|Camera Capture|width=100px]]
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracontrols.CameraControlsWidget
+<dji.ux.beta.cameracore.widget.cameracontrols.CameraControlsWidget
      android:id="@+id/widget_camera_controls"
      android:layout_width="50dp"
      android:layout_height="200dp"/>

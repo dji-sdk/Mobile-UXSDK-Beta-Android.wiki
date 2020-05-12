@@ -14,7 +14,7 @@ The pilot's position is determined by the location of the pilot's mobile device 
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.compass.CompassWidget
+<dji.ux.beta.core.widget.compass.CompassWidget
     android:id="@+id/widget_compass"
     android:layout_width="100dp"
     android:layout_height="100dp"/>
@@ -26,7 +26,7 @@ The UI elements can be customized to match the style of the user's application.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.compass.CompassWidget
+<dji.ux.beta.core.widget.compass.CompassWidget
     android:id="@+id/widget_compass"
     android:layout_width="100dp"
     android:layout_height="100dp"

@@ -28,14 +28,14 @@ The Map Widget displays the aircraft's state and nearby fly zones. It also inclu
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.map.MapWidget
+<dji.ux.beta.map.widget.map.MapWidget
         android:id="@+id/widget_map"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 ```
 
 ### APIs
-* `public UserAccountLoginWidget getUserAccountLoginWidget()` - Gets the [User Account Login Widget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/User-Account-Login-Widget) that is contained within the Map Widget
+* `public UserAccountLoginWidget getUserAccountLoginWidget()` - Gets the [[User Account Login Widget|User-Account-Login-Widget]] that is contained within the Map Widget
 
 ## Configuration
 You have a choice of multiple map providers for use in the map widget, but you must add your own API keys to your app's `AndroidManifest.xml`. Currently the Map Widget supports the following providers:

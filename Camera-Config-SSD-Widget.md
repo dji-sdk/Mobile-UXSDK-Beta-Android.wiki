@@ -16,7 +16,7 @@ The following images display the various states of the widget.
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.cameraconfig.ssd.CameraConfigSSDWidget
+<dji.ux.beta.visualcamera.widget.cameraconfig.ssd.CameraConfigSSDWidget
         android:id="@+id/widget_camera_config_ssd"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/camera_config_height"/>
@@ -27,7 +27,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.cameraconfig.ssd.CameraConfigSSDWidget
+<dji.ux.beta.visualcamera.widget.cameraconfig.ssd.CameraConfigSSDWidget
         android:id="@+id/widget_camera_config_ssd"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/camera_config_height"
@@ -103,7 +103,7 @@ cameraConfigSSDWidget.setSSDClipInfoTextColor(getResources().getColor(R.color.ux
 * `public void setCameraIndex(@NonNull SettingDefinitions.CameraIndex cameraIndex)` - Set the camera index to which the widget should react.
 * `@NonNull public SettingDefinitions.CameraIndex getCameraIndex()` - Get the camera index to which the widget is reacting.
 * `public void setSSDClipInfoTextAppearance(@StyleRes int textAppearance)` - Set the appearance of SSD Clip Info text.
-* `public void setSSDClipInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list` of SSD Clip Info text.
+* `public void setSSDClipInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list of SSD Clip Info text.
 * `public void setSSDClipInfoTextColor(@ColorInt int color)` - Set the color of SSD Clip Info text.
 * `@Nullable public ColorStateList getSSDClipInfoTextColors()` - Get the color state list of SSD Clip Info text.
 * `@ColorInt public int getSSDClipInfoTextColor()` - Get the color of SSD Clip Info text.
@@ -113,9 +113,8 @@ cameraConfigSSDWidget.setSSDClipInfoTextColor(getResources().getColor(R.color.ux
 * `public void setSSDClipInfoTextBackground(@Nullable Drawable drawable)` - Set the background to the SSD Clip Info text.
 * `@Nullable public Drawable getSSDClipInfoTextBackground()` - Get the background to the SSD Clip Info text.
 
-* `public void setSSDCapacityOrLicenseTextAppearance(@StyleRes int textAppearance)` - Set the appearance of SSD 
-Capacity Or License text.
-* `public void setSSDCapacityOrLicenseTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list` of SSD Capacity Or License text.
+* `public void setSSDCapacityOrLicenseTextAppearance(@StyleRes int textAppearance)` - Set the appearance of SSD Capacity Or License text.
+* `public void setSSDCapacityOrLicenseTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list of SSD Capacity Or License text.
 * `public void setSSDCapacityOrLicenseTextColor(@ColorInt int color)` - Set the color of SSD Capacity Or License text.
 * `@Nullable public ColorStateList getSSDCapacityOrLicenseTextColors()` - Get the color state list of SSD Capacity Or License text.
 * `@ColorInt public int getSSDCapacityOrLicenseTextColor()` - Get the color of SSD Capacity Or License text.
@@ -126,7 +125,7 @@ Capacity Or License text.
 * `@Nullable public Drawable getSSDCapacityOrLicenseTextBackground()` - Get the background to the SSD Capacity Or License text.
 
 * `public void setStatusInfoTextAppearance(@StyleRes int textAppearance)` - Set the appearance of status info text.
-* `public void setStatusInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list` of status info text.
+* `public void setStatusInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list of status info text.
 * `public void setStatusInfoTextColor(@ColorInt int color)` - Set the color of status info text.
 * `@Nullable public ColorStateList getStatusInfoTextColors()` - Get the color state list of status info text.
 * `@ColorInt public int getStatusInfoTextColor()` - Get the color of status info text.
@@ -138,7 +137,7 @@ Capacity Or License text.
 
 
 * `public void setFormatInfoTextAppearance(@StyleRes int textAppearance)` - Set the appearance of SSD format info text.
-* `public void setFormatInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list` of SSD format info text.
+* `public void setFormatInfoTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list of SSD format info text.
 * `public void setFormatInfoTextColor(@ColorInt int color)` - Set the color of SSD format info text.
 * `@Nullable public ColorStateList getFormatInfoTextColors()` - Get the color state list of SSD format info text.
 * `@ColorInt public int getFormatInfoTextColor()` - Get the color of SSD format info text.
@@ -149,7 +148,7 @@ Capacity Or License text.
 * `@Nullable public Drawable getFormatInfoTextBackground()` - Get the background to the SSD format info text.
 
 * `public void setSSDCapacityValueTextAppearance(@StyleRes int textAppearance)` - Set the appearance of SSD capacity value text.
-* `public void setSSDCapacityValueTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list` of SSD capacity value text.
+* `public void setSSDCapacityValueTextColor(@NonNull ColorStateList colorStateList)` - Set the color state list of SSD capacity value text.
 * `public void setSSDCapacityValueTextColor(@ColorInt int color)` - Set the color of SSD capacity value text.
 * `@Nullable public ColorStateList getSSDCapacityValueTextColors()` - Get the color state list of SSD capacity value text.
 * `@ColorInt public int getSSDCapacityValueTextColor()` - Get the color of SSD capacity value text.

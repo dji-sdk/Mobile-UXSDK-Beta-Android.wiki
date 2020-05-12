@@ -18,7 +18,7 @@ Mavic 2 Pro has a Hasselblad camera. The widget will also indicate when the Mavi
 * [[/images/widgets/cameracapture/shootphoto/hasselblad_slow_internal.png|Shoot Photo|width=60px]] - Default Hasselblad state when internal storage is slow
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracapture.shootphoto.ShootPhotoWidget
+<dji.ux.beta.cameracore.widget.cameracapture.shootphoto.ShootPhotoWidget
    android:id="@+id/widget_shoot_photo"
    android:layout_width="75dp"
    android:layout_height="75dp" />
@@ -30,7 +30,7 @@ The widget can be customized by the user to serve their purpose and theme.
 
 ### Example 
 ```xml 
-<dji.ux.beta.widget.cameracapture.shootphoto.ShootPhotoWidget
+<dji.ux.beta.cameracore.widget.cameracapture.shootphoto.ShootPhotoWidget
    android:id="@+id/widget_shoot_photo"
    android:layout_width="75dp"
    android:layout_height="75dp"

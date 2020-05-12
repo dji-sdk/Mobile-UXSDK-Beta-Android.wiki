@@ -5,13 +5,13 @@ The camera capture widget is a compound widget that aggregates the interaction w
 * Media Download
 * Broadcast
 
-The widget currently constitutes of [ShootPhotoWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Shoot-Photo-Widget) which is shown when the current Camera Mode is Shoot Photo and [RecordVideoWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/Record-Video-Widget) when the current Camera Mode is Record Video. This enables the user to include a single widget for shooting photos and recording videos.
+The widget currently constitutes of [[ShootPhotoWidget|Shoot-Photo-Widget]] which is shown when the current Camera Mode is Shoot Photo and [[RecordVideoWidget|Record-Video-Widget]] when the current Camera Mode is Record Video. This enables the user to include a single widget for shooting photos and recording videos.
 
 [[/images/widgets/cameracapture/default_camera_capture.gif|Camera Capture|width=100px]]
 
 ### Usage
 ```xml
-<dji.ux.beta.widget.cameracapture.CameraCaptureWidget
+<dji.ux.beta.cameracore.widget.cameracapture.CameraCaptureWidget
      android:id="@+id/widget_camera_capture"
      android:layout_width="80dp"
      android:layout_height="80dp" />

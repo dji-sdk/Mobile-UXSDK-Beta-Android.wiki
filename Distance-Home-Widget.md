@@ -5,7 +5,7 @@ This widget uses the unit set in the global preferences and the UNIT_TYPE UXKey 
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.distancehome.DistanceHomeWidget
+<dji.ux.beta.core.widget.distancehome.DistanceHomeWidget
     android:id="@+id/widget_distance_home"
     android:layout_width="284dp"
     android:layout_height="64dp"/>
@@ -17,7 +17,7 @@ The UI elements can be customized to match the style of the user's application.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.distancehome.DistanceHomeWidget
+<dji.ux.beta.core.widget.distancehome.DistanceHomeWidget
     android:id="@+id/widget_distance_home"
     android:layout_width="284dp"
     android:layout_height="64dp"
