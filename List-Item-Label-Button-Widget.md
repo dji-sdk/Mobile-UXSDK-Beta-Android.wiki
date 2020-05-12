@@ -22,7 +22,7 @@ Example of the widget is [[Flight Mode List Item Widget | Flight-Mode-List-Item-
 
 It inherits the title icon and title text and its customizations from the [[List Item Title Widget| List-Item-Base-Widgets#List-Item-Title-Widget]]. Additionally it provides a button for user interaction and supports all the [button customizations](#button-customizations) mentioned below.
 
-Example of the widget is [[Travel Mode List Item Widget | Travel-Mode-List-Item-Widget]]
+
 
 ### LABEL_BUTTON 
 <kbd>[[/images/listitemwidgets/basewidgets/list_item_label_button.png|BaseWidgets|width=800px]]</kbd>
