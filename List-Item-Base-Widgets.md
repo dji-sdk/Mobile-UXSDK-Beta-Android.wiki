@@ -58,3 +58,4 @@ This widget has been further expanded into:
 1. [[List Item Label Button Widget|List-Item-Label-Button-Widget]]
 2. [[List Item Edit Text Button Widget|List-Item-Edit-Text-Button-Widget]]
 3. [[List Item Radio Button Widget|List-Item-Radio-Button-Widget]]
+4. [[List Item Switch Widget|List-Item-Switch-Widget]]

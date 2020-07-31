@@ -18,16 +18,21 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
     * [[Vertical Velocity|Vertical-Velocity-Widget]]
     * [[VPS|VPS-Widget]]
   * [[FPV|FPV-Widget]]
-    * [[FPV Interaction|FPV-Interaction-Widget]]
   * [[Remaining Flight Time|Remaining-Flight-Time-Widget]]
   * [[System Status List|System-Status-List-Widget]]
     * [[eMMC Status | eMMC-Status-List-Item-Widget]] 
     * [[Flight Mode | Flight-Mode-List-Item-Widget]]
     * [[Max Altitude | Max-Altitude-List-Item-Widget]]
+    * [[Max Flight Distance | Max-Flight-Distance-List-Item-Widget]]
+    * [[Novice Mode | Novice-Mode-List-Item-Widget]]
+    * [[Overview | Overview-List-Item-Widget]]
     * [[RC Battery | RC-Battery-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
+    * [[Return-to-home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
     * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
+    * [[SSD Status | SSD-Status-List-Item-Widget]]
     * [[Travel Mode | Travel-Mode-List-Item-Widget]]
+    * [[Unit Type | Unit-Type-List-Item-Widget]]
   * [[Top Bar|Top-Bar-Panel-Widget]]
     * [[AirSense|Airsense-widget]]
     * [[Battery|Battery-Widget]]
@@ -61,6 +66,7 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
       * [[Photo Video Switch|Photo-Video-Switch-Widget]]
   * [[Focus Exposure Switch|Focus-Exposure-Switch-Widget]]
   * [[Focus Mode|Focus-Mode-Widget]]
+  * [[FPV Interaction|FPV-Interaction-Widget]]
 
 </details> 
 
@@ -72,15 +78,29 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
 <details> 
 <summary markdown="span">List of Visual Cameras Widgets & Panels Released</summary>
 
-* [[Camera Config Aperture|Camera-Config-Aperture-Widget]]
-* [[Camera Config Exposure Value|Camera-Config-Exposure-Value-Widget]]
-* [[Camera Config Shutter|Camera-Config-Shutter-Speed-Widget]]
-* [[Camera Config White Balance|Camera-Config-White-Balance-Widget]]
-* [[Camera Config ISO-EI|Camera-Config-ISO-and-EI-Widget]]
-* [[Camera Config Storage|Camera-Config-Storage-widget]]
-* [[Camera Config SSD|Camera-Config-ssd-widget]]
+  * Camera Config
+    * [[Aperture|Camera-Config-Aperture-Widget]]
+    * [[Exposure Value|Camera-Config-Exposure-Value-Widget]]
+    * [[Shutter|Camera-Config-Shutter-Speed-Widget]]
+    * [[White Balance|Camera-Config-White-Balance-Widget]]
+    * [[ISO-EI|Camera-Config-ISO-and-EI-Widget]]
+    * [[Storage|Camera-Config-Storage-widget]]
+    * [[SSD|Camera-Config-ssd-widget]]
 
 </details> 
+
+## Intelligent Flight Module
+ |Package|Description|
+|---|---|
+| `dji.ux.beta.intelligentflight` | Contains widgets which enable semi-autonomous and autonomous flights. |
+
+<details> 
+<summary markdown="span">List of Intelligent Flight Widgets & Panels Released</summary>
+
+  * [[Return Home|Return-Home-Widget]]
+  * [[Take Off|Take-Off-Widget]]
+
+</details>
 
 ## Map Module
  |Package|Description|
@@ -90,7 +110,7 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
 <details> 
 <summary markdown="span">List of Map Widgets & Panels Released</summary>
 
-## [[Map|Map-Widget]]
+* [[Map|Map-Widget]]
 
 </details> 
 

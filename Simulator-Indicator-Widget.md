@@ -1,5 +1,6 @@
 Simulator Indicator Widget will display the current state of the simulator. 
 Simulator Indicator Widget has two states
+ * <kbd>[[/images/widgets/simulator/simulator-indicator/ic_simulator_disconnected.png|SimulatorIndicatorWidget|width=50px]]</kbd> **Disconnected** - Gray icon indicates that product is currently disconnected
  * <kbd>[[/images/widgets/simulator/simulator-indicator/ic_siumulator_active.png|SimulatorIndicatorWidget|width=50px]]</kbd> **Active** - Green icon indicates simulator is currently running on the device
  * <kbd>[[/images/widgets/simulator/simulator-indicator/ic_simulator_inactive.png|SimulatorIndicatorWidget|width=50px]]</kbd> **Inactive** - White icon indicates simulator is currently turned off on the device
 
@@ -40,7 +41,7 @@ The UI elements can be customized to match the style of the user's application. 
 * `uxsdk_iconBackground` - The drawable used for the background of the widget icon
 * `uxsdk_connectedStateIconColor` - The color used for icon when in connected state
 * `uxsdk_disconnectedStateIconColor` - The color used for icon when in disconnected state
-* `uxsdk_onStateChange` - The id of the [[Simulator Control Widget|Simulator-Control-Widget]] that should react when this widget is tapped.
+* `uxsdk_onStateChange` - The ID of the [[Simulator Control Widget|Simulator-Control-Widget]] that should react when this widget is tapped.
 </details>
 
 ### Java Example 
@@ -60,20 +61,15 @@ simulatorIndicatorWidget.simulatorInactiveDrawable = resources.getDrawable(R.dra
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `void setSimulatorActiveDrawable(@DrawableRes int resourceId)` - Set the icon resource for simulator in active state.
-* `void setSimulatorActiveDrawable(@Nullable Drawable drawable)` - Set the icon drawable for simulator in active state.
-* `@Nullable  Drawable getSimulatorActiveDrawable()` - Get the icon representing the simulator in active state.
-* `void setSimulatorInactiveDrawable(@DrawableRes int resourceId)` - Set the icon resource for simulator in inactive state.
-* `void setSimulatorInactiveDrawable(@Nullable Drawable drawable)` - Set the icon drawable for simulator in inactive state.
-* `@Nullable Drawable getSimulatorInactiveDrawable()` - Get the icon representing the simulator in inactive state.
-* `void setConnectedStateIconColor(@ColorInt int color)` - Set the color of icon when drone is connected.
-* `@ColorInt int getConnectedStateIconColor()` - Get the color of icon when drone is connected.
-* `void setDisconnectedStateIconColor(@ColorInt int color)` - Set the color of icon when drone is disconnected.
-* `@ColorInt int getDisconnectedStateIconColor()` - Get the color of icon when drone is disconnected.
-* `void setIconBackground(@DrawableRes int resourceId)` - Set the background of the simulator state icon.
-* `void setIconBackground(@Nullable Drawable drawable)` - Set the background of the simulator state icon.
-* `@Nullable Drawable getIconBackground()` - Get the background of the simulator state icon.
-* `void setStateChangeCallback(OnStateChangeCallback<Object> stateChangeCallback)` - The interface to react to the tapping of the widget.
+* `var simulatorActiveIcon: Drawable?` - Icon drawable for simulator in active state.
+* `fun setSimulatorActiveIcon(@DrawableRes resourceId: Int)` - Set the icon resource for simulator in active state.
+* `var simulatorInactiveIcon: Drawable?` - Icon drawable for simulator in inactive state.
+* `fun setSimulatorInactiveIcon(@DrawableRes resourceId: Int)` - Set the icon resource for simulator in inactive state.
+* `@ColorInt var connectedStateIconColor: Int` - Color of icon when drone is connected.
+* `@ColorInt var disconnectedStateIconColor: Int` - Color of icon when drone is disconnected.
+* `var iconBackground: Drawable?` - Background of the simulator state icon.
+* `fun setIconBackground(@DrawableRes resourceId: Int)` - Set the background of the simulator state icon.
+* `var stateChangeCallback: OnStateChangeCallback<Any>?` - The interface to react to the tapping of the widget.
 
 </details>
 

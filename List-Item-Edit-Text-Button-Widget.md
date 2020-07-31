@@ -16,7 +16,7 @@ The **WidgetType** supports two values:
 
 It inherits the title icon and title text and its customizations from the [[List Item Title Widget| List-Item-Base-Widgets#List-Item-Title-Widget]]. Additionally it provides an edit text to enter value and a label to show hint. The widget supports all the [edit text customizations](#edit-text-customizations) and [hint customizations](#hint-customizations) mentioned below.
 
-Example of the widget is [[Max Altitude List Item Widget | Max-Altitude-List-Item-Widget]]
+Example of the widget is [[Max Altitude List Item Widget | Coming-soon-...]]
 
 ### EDIT_BUTTON
 
@@ -24,7 +24,7 @@ Example of the widget is [[Max Altitude List Item Widget | Max-Altitude-List-Ite
 
 It inherits the title icon and title text and its customizations from the [[List Item Title Widget| List-Item-Base-Widgets#List-Item-Title-Widget]]. Additionally it provides an edit text to enter value, a label to show hint and a button for user interaction. The widget supports all the [edit text customizations](#edit-text-customizations), [hint customizations](#hint-customizations) and [button customizations](#button-customizations) mentioned below.
 
-
+Example of the widget is [[Max Flight Distance List Item Widget | Max-Flight-Distance-List-Item-Widget]]
 
 The UI elements can be customized to match the style of the user's application. The customizations can be done using attributes in XML or programmatically using the APIs.
 

@@ -88,6 +88,8 @@ The dialogs can be customized by using a custom theme.
 
 * `uxsdk_list_item_dialog_theme` - The style resource for theming the dialogs.
 * `uxsdk_toast_messages_enabled` - The flag for enabling or disabling toast messages.
+* `uxsdk_list_item_confirmation_dialog_icon` - The icon for confirmation dialog.
+* `uxsdk_list_item_error_dialog_icon` - The icon for error dialog.
 
 </details>
 
@@ -118,7 +120,8 @@ maxAltitudeListItem.listItemEditTextBackground = resources.getDrawable(R.drawabl
 
 * `@StyleRes var dialogTheme: Int` - The style resource for all the format dialogs.
 * `var toastMessagesEnabled: Boolean` - The flag used to enable or disable toast messages in the widget.
-
+* `var confirmationDialogIcon: Drawable?` - The icon for confirmation dialog.
+* `var errorDialogIcon: Drawable?` - The icon for error dialog.
 </details>
 
 ### Hooks

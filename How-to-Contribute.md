@@ -6,7 +6,7 @@ We are committed to providing an inspiring and welcoming community for everyone.
 ## Development
 All work on the existing open source code in the Android UX SDK happens directly on GitHub. Both core team members and external contributors send pull requests for bugs and improvements which go through the same review process. 
 
-For bigger changes like adding a feature or changing a public API, we recommend filing a [Github issue](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/issues) which lets us reach an agreement on your proposal before you put significant effort into it. 
+For bigger changes like adding a feature or changing a public API, we recommend filing a [Github issue](https://github.com/dji-dev/Open-Source-UXSDK-Android/issues) which lets us reach an agreement on your proposal before you put significant effort into it. 
 
 The core team members may add additional features at their discretion after an internal review. 
 
@@ -21,7 +21,7 @@ We will keep the master branch up to date, with tests passing at all times. When
 If you send a pull request, please do it against the master branch. We maintain stable branches for major versions separately but we don’t accept pull requests to them directly. Instead, we cherry-pick non-breaking changes from master to the latest stable major version.
 
 ## Bugs
-We are using [Github issues](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/issues) for our public bugs. We keep a close eye on this and try to make it clear when we have an internal fix in progress. Before filing a new bug, try to make sure your problem doesn’t already exist. The best way to get your bug fixed is to provide a reduced test case to accurately reproduce the bug along with information about the DJI platform used and its firmware version, the Android device used and its OS version as well as specifics of the test (in-flight, during simulation of the aircraft etc).
+We are using [Github issues](https://github.com/dji-dev/Open-Source-UXSDK-Android/issues) for our public bugs. We keep a close eye on this and try to make it clear when we have an internal fix in progress. Before filing a new bug, try to make sure your problem doesn’t already exist. The best way to get your bug fixed is to provide a reduced test case to accurately reproduce the bug along with information about the DJI platform used and its firmware version, the Android device used and its OS version as well as specifics of the test (in-flight, during simulation of the aircraft etc).
 
 ## Pull Requests
 If you haven't worked on pull requests before you can learn how from this free video series: 
@@ -39,6 +39,7 @@ The core team is monitoring for pull requests. We will review your pull request 
 1. Ensure the test suite passes.
 
 ## Support
-For any bugs or feature requests please use [Github issues](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/issues) as mentioned above. 
+For any bugs or feature requests please use [Github issues](https://github.com/dji-dev/Open-Source-UXSDK-Android/issues) as mentioned above. 
 
-You can send an email to dev@dji.com for any development support questions. You can also post questions on StackOverflow with the `dji-sdk` tag.
+You can send an email to dev@dji.com for any development support questions. You can also post questions, keep up to date on DJI developer news and contribute to the community by visiting the [DJI's Developer Forum here](https://forum.dji.com/forum-139-1.html?from=developer)
+

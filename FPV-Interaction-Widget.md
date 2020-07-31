@@ -1,4 +1,4 @@
-The FPVInteractionWidget allows the user to interact with the FPVWidget. There is an FPVInteraction contained in the FPVWidget, or it can be used separately.
+The FPV Interaction Widget allows the user to interact with the [[FPV Widget|FPV-Widget]]. To pair an instance of FPV Interaction Widget with an instance of FPV Widget, use the onStateChange method of FPVWidget.
 
 When this widget is tapped, an icon will appear and the camera will either focus or perform spot metering at the tapped area, depending on the current ControlMode.
 
@@ -15,7 +15,7 @@ When the widget is long pressed then dragged, the gimbal controls will appear an
 
 ## Usage
 ```xml
-<dji.ux.beta.core.widget.fpv.interaction.FPVInteractionWidget
+<dji.ux.beta.cameracore.widget.fpvinteraction.FPVInteractionWidget
         android:id="@+id/widget_fpv_interaction"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -29,7 +29,7 @@ Each of the images displayed can be customized to match the style of the user's 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.widget.fpv.interaction.FPVInteractionWidget
+<dji.ux.beta.cameracore.widget.fpvinteraction.FPVInteractionWidget
     android:id="@+id/widget_fpv"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -85,6 +85,7 @@ fpvInteractionWidget.setGimbalArrowIcon(R.drawable.ic_chevron_right_white_24dp);
 * `uxsdk_touchFocusEnabled` - Whether Touch to Focus is enabled. Enabled by default.
 * `uxsdk_spotMeteringEnabled` - Whether spot metering is enabled. Enabled by default.
 * `uxsdk_gimbalControlEnabled` - Whether gimbal control is enabled. Enabled by default.
+* `uxsdk_interactionEnabled` - Whether interaction is enabled. Enabled by default.
 </details>
 
 ### APIs
@@ -132,6 +133,8 @@ fpvInteractionWidget.setGimbalArrowIcon(R.drawable.ic_chevron_right_white_24dp);
 * `public void setVibrationEnabled(boolean vibrationEnabled)` - Set whether the device will vibrate when the gimbal control view appears.
 * `public int getVibrationDuration()` - Get the duration of the vibration in milliseconds when the gimbal control view appears.
 * `public void setVibrationDuration(@IntRange(from = 0) int vibrationDuration)` - Set the duration of the vibration in milliseconds when the gimbal control view appears.
+* `public boolean isInteractionEnabled()` - Get whether interaction is enabled.
+* `public void setInteractionEnabled(boolean isInteractionEnabled)` - Set whether interaction is enabled.
 * `public boolean isTouchFocusEnabled()` - Method to check if Touch to Focus is enabled.
 * `public void setTouchFocusEnabled(boolean isTouchFocusEnabled)` - Enable or disable Touch to Focus by this method. Enabled by default.
 * `public boolean isSpotMeteringEnabled()` - Method to check if spot metering using touch is enabled.

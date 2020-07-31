@@ -6,6 +6,7 @@ The Top Bar Panel Widget is a specialized subclass of [[Bar Panel Widget|Bar-Pan
 #### Right Side Widgets
  * [[Flight Mode Widget| Flight-Mode-Widget]]
  * [[Simulator Indicator Widget| Simulator-Indicator-Widget]]
+ * [[AirSense Widget| AirSense-Widget]]
  * [[GPS Signal Widget| GPS-Signal-Widget]]
  * [[Vision Widget| Vision-Widget]]
  * [[Remote Controller Signal Widget | Remote-Controller-Signal-Widget]]

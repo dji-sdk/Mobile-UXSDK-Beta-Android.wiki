@@ -1,4 +1,4 @@
-This style guide outlines the coding conventions followed by the Android team at DJI and must be followed by all contributors. We welcome your feedback via [issues](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/issues) and [pull requests](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/pulls).
+This style guide outlines the coding conventions followed by the Android team at DJI and must be followed by all contributors. We welcome your feedback via [issues](https://github.com/dji-dev/Open-Source-UXSDK-Android/issues) and [pull requests](https://github.com/dji-dev/Open-Source-UXSDK-Android/pulls).
 We use the [Android Developers Kotlin Style Guide](https://developer.android.com/kotlin/style-guide) and [Android Open Source Project Java Code Style](https://source.android.com/setup/contribute/code-style). Additionally, Kotlin and Java classes must follow the [Interoperability Guide](https://developer.android.com/kotlin/interop). We have a few exceptions, additions and notable points we would like to emphasize as follows: 
 
 1. **Naming conventions:** Ensure your variables and methods are named according to their usage.

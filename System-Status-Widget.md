@@ -46,6 +46,8 @@ can be done using attributes in XML or programmatically using the APIs.
 ```
 [[/images/widgets/systemstatus/system-status-widget-custom.gif|SystemStatusWidget|width=357px|height=50px]]
 
+The customization shown above with white text and a gradient background can also be achieved by setting the defaultMode to `GRADIENT`.
+
 ### Attributes
 <details> 
 <summary markdown="span">List of the customizable XML attributes</summary>
@@ -60,6 +62,8 @@ can be done using attributes in XML or programmatically using the APIs.
 * `uxsdk_systemStatusWarningBackgroundDrawable` - The background image of the system status background for `WarningLevel.WARNING`.
 * `uxsdk_systemStatusGoodBackgroundDrawable` - The background image of the system status background for `WarningLevel.GOOD`.
 * `uxsdk_systemStatusOfflineBackgroundDrawable` - The background image of the system status background for `WarningLevel.OFFLINE`.
+* `uxsdk_defaultMode` - The default mode for the text colors and image backgrounds. Choose `color` for colored text with no background or `gradient` for white text with a gradient background.
+* `uxsdk_onStateChange` - The ID of the [[System Status List Widget|System-Status-List-Widget]] that should react when this widget is tapped.
 </details>
 
 ### Java Example
@@ -96,11 +100,15 @@ val systemStatusWidget: SystemStatusWidget = findViewById(R.id.widget_system_sta
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `fun setSystemStatusMessageTextAppearance(@StyleRes textAppearance: Int)` - Set text appearance of the system status message text view.
 * `var systemStatusMessageTextSize: Float` - The text size of the system status message text view.
+* `var defaultMode: DefaultMode` - The default mode for the text colors and image backgrounds. Choose `COLOR` for colored text with no background or `GRADIENT` for white text with a gradient background.
+* `var stateChangeCallback: OnStateChangeCallback<Any>?` - The interface to react to the tapping of the widget.
+* `fun setSystemStatusMessageTextAppearance(@StyleRes textAppearance: Int)` - Set text appearance of the system status message text view.
 * `fun setSystemStatusMessageTextColor(level: WarningLevel, @ColorInt color: Int)` - Set the text color of the system status message for the given warning level.
+* `fun setSystemStatusMessageTextColor(@ColorInt color: Int)` - Set the text color of the system status message for all warning levels.
 * `fun getSystemStatusMessageTextColor(level: WarningLevel): Int` - Get the text color of the system status message for the given warning level.
 * `fun setSystemStatusBackgroundDrawable(level: WarningLevel, background: Drawable?)` - Set the background drawable of the system status message for the given warning level.
+* `fun setSystemStatusBackgroundDrawable(background: Drawable?)` - Set the background drawable of the system status message for all warning levels.
 * `fun getSystemStatusBackgroundDrawable(level: WarningLevel): Drawable?` - Get the background drawable of the system status message for the given warning level.
 </details>
 

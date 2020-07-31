@@ -1,50 +1,48 @@
-The VisionWidget shows the current state of the vision system. There are two different vision systems that are used by different aircraft. Older aircraft use the VisionSystemStatus which has three states that indicate whether the system is enabled and working correctly. Newer aircraft such as the Mavic 2 and Mavic 2 Enterprise have an omnidirectional vision system, which means they use the AvoidanceSensorStatus to indicate which directions are enabled and working correctly.
+The VisionWidget shows the current state of the vision system. There are two different vision systems that are used by different aircraft. Older aircraft have three states that indicate whether the system is enabled and working correctly. Newer aircraft such as the Mavic 2 and Mavic 2 Enterprise have an omnidirectional vision system, which means they use the statuses that begin with "OMNI" to indicate which directions are enabled and working correctly.
 
 [[/images/widgets/vision/vision_widget.gif|Vision Widget]]
+[[/images/widgets/vision/vision_widget_omni.gif|Vision Widget for omnidirectional vision systems]]
 
 ## **VisionSystemStatus states**
-* `NORMAL` The vision system is functioning normally.
-* `DISABLED` The vision system is not available. This could be due to the flight mode, tap mode, tracking mode, draw status, or hardware failure.
-* `CLOSED` Obstacle avoidance is disabled by the user.
+|Image|State|Description|
+|---|---|---|
+|[[/images/widgets/vision/ic_topbar_visual_nor.png\|Normal\|width=60px]] | `NORMAL` | The vision system is functioning normally.|
+|[[/images/widgets/vision/ic_topbar_visual_nor_disabled.png\|Disabled\|width=60px]] | `DISABLED` | The vision system is not available. This could be due to the flight mode, tap mode, tracking mode, draw status, or hardware failure.|
+|[[/images/widgets/vision/ic_topbar_visual_nor_closed.png\|Closed\|width=60px]] | `CLOSED` | Obstacle avoidance is disabled by the user.|
+|[[/images/widgets/vision/ic_avoid_normal_all.png\|Omni All\|width=60px]] | `OMNI_ALL` | Product has omnidirectional obstacle avoidance sensors and all vision systems are available.|
+|[[/images/widgets/vision/ic_vision_front_end.png\|Omni Front Back\|width=60px]] | `OMNI_FRONT_BACK` | Product has omnidirectional obstacle avoidance sensors and only forward and backward vision systems are available. Left and right vision systems are only available in ActiveTrack mode and Tripod mode.|
+|[[/images/widgets/vision/ic_avoid_disable_all.png\|Omni Disabled\|width=60px]] | `OMNI_DISABLED` | Product has omnidirectional obstacle avoidance sensors and the vision system is not available. This could be due to the flight mode, tap mode, tracking mode, draw status, or hardware failure.|
+|[[/images/widgets/vision/ic_avoid_disable_all.png\|Omni Closed\|width=60px]] | `OMNI_CLOSED` | Product has omnidirectional obstacle avoidance sensors and obstacle avoidance is disabled by the user.|
 
-|Normal|Disabled|Closed|
-|------|--------|------|
-|[[/images/widgets/vision/ic_topbar_visual_nor.png]]|[[/images/widgets/vision/ic_topbar_visual_error_exclamation.png]]|[[/images/widgets/vision/ic_topbar_visual_error_R.png]]|
+The icon is tinted gray when no product is connected:
 
-## **AvoidanceSensorStatus states**
-* `ALL` All vision systems are available.
-* `FRONT_BACK` Only forward and backward vision systems are available. Left and right vision systems are only available in ActiveTrack mode and Tripod Mode.
-* `DISABLED` The vision system is not available. This could be due to the flight mode, tap mode, tracking mode, draw status, or hardware failure.
-* `CLOSED` Obstacle avoidance is disabled by the user.
-
-|All|Front_Back|Disabled|Closed|
-|---|----------|--------|------|
-|[[/images/widgets/vision/ic_avoid_normal_all.png]]|[[/images/widgets/vision/ic_vision_front_end.png]]|[[/images/widgets/vision/ic_avoid_disable_all.png]]|[[/images/widgets/vision/ic_avoid_disable_all.png]]|
+[[/images/widgets/vision/ic_topbar_visual_disconnected.png|Product Disconnected|width=60px]]
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.vision.VisionWidget
+<dji.ux.beta.core.widget.vision.VisionWidget
     android:id="@+id/widget_vision"
     android:layout_width="22dp"
     android:layout_height="wrap_content" />
 ```
+The ideal dimension ratio for this widget is 1:1.
 
 ## Customizations
-The icons can be customized to match the style of the user's application.
+The UI elements can be customized to match the style of the user's application. The customizations can be done using attributes in XML or programmatically using the APIs.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.vision.VisionWidget
+<dji.ux.beta.core.widget.vision.VisionWidget
     android:id="@+id/widget_vision"
     android:layout_width="22dp"
     android:layout_height="wrap_content"
     app:uxsdk_normalVisionIcon="@drawable/ic_visibility_white_24dp"
     app:uxsdk_disabledVisionIcon="@drawable/ic_visibility_off_gray_24dp"
     app:uxsdk_closedVisionIcon="@drawable/ic_visibility_off_red_24dp"
-    app:uxsdk_allAvoidanceIcon="@drawable/ic_visibility_green_24dp"
-    app:uxsdk_frontBackAvoidanceIcon="@drawable/ic_visibility_white_24dp"
-    app:uxsdk_disabledAvoidanceIcon="@drawable/ic_visibility_off_gray_24dp"
-    app:uxsdk_closedAvoidanceIcon="@drawable/ic_visibility_off_red_24dp" />
+    app:uxsdk_omniAllVisionIcon="@drawable/ic_visibility_green_24dp"
+    app:uxsdk_onmiFrontBackVisionIcon="@drawable/ic_visibility_white_24dp"
+    app:uxsdk_omniDisabledVisionIcon="@drawable/ic_visibility_off_gray_24dp"
+    app:uxsdk_omniClosedVisionIcon="@drawable/ic_visibility_off_red_24dp" />
 ```
 
 [[/images/widgets/vision/vision_widget_custom.gif|Customized Vision Widget]]
@@ -53,38 +51,58 @@ The icons can be customized to match the style of the user's application.
 <details open> 
 <summary markdown="span">List of the customizable XML attributes</summary>
 
-* `uxsdk_normalVisionIcon` - The icon that is displayed when the VisionSystemStatus is NORMAL
-* `uxsdk_disabledVisionIcon` - The icon that is displayed when the VisionSystemStatus is DISABLED
-* `uxsdk_closedVisionIcon` - The icon that is displayed when the VisionSystemStatus is CLOSED
-* `uxsdk_allAvoidanceIcon` - The icon that is displayed when the AvoidanceSensorStatus is ALL
-* `uxsdk_frontBackAvoidanceIcon` - The icon that is displayed when the AvoidanceSensorStatus is FRONT_BACK
-* `uxsdk_closedAvoidanceIcon` - The icon that is displayed when the AvoidanceSensorStatus is CLOSED
-* `uxsdk_disabledAvoidanceIcon` - The icon that is displayed when the AvoidanceSensorStatus is DISABLED
-* `uxsdk_visionIconBackground` - The background of the vision icon
+* `uxsdk_normalVisionIcon` - The icon that is displayed when the VisionSystemStatus is NORMAL.
+* `uxsdk_disabledVisionIcon` - The icon that is displayed when the VisionSystemStatus is DISABLED.
+* `uxsdk_closedVisionIcon` - The icon that is displayed when the VisionSystemStatus is CLOSED.
+* `uxsdk_omniAllVisionIcon` - The icon that is displayed when the VisionSystemStatus is OMNI_ALL.
+* `uxsdk_omniFrontBackVisionIcon` - The icon that is displayed when the VisionSystemStatus is OMNI_FRONT_BACK.
+* `uxsdk_omniClosedVisionIcon` - The icon that is displayed when the VisionSystemStatus is OMNI_CLOSED.
+* `uxsdk_omniDisabledVisionIcon` - The icon that is displayed when the VisionSystemStatus is OMNI_DISABLED.
+* `uxsdk_visionIconBackground` - The background of the vision icon.
 </details>
 
 ### Java Example
 ```java
-VisionWidget visionWidget = new VisionWidget(getContext());
+VisionWidget visionWidget = findViewById(R.id.widget_vision);
 visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.NORMAL, R.drawable.ic_visibility_white_24dp);
 visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.DISABLED, R.drawable.ic_visibility_off_gray_24dp);
 visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.CLOSED, R.drawable.ic_visibility_off_red_24dp);
-visionWidget.setAvoidanceIcon(VisionWidgetModel.AvoidanceSensorStatus.ALL, R.drawable.ic_visibility_green_24dp);
-visionWidget.setAvoidanceIcon(VisionWidgetModel.AvoidanceSensorStatus.FRONT_BACK, R.drawable.ic_visibility_white_24dp);
-visionWidget.setAvoidanceIcon(VisionWidgetModel.AvoidanceSensorStatus.DISABLED, R.drawable.ic_visibility_off_gray_24dp);
-visionWidget.setAvoidanceIcon(VisionWidgetModel.AvoidanceSensorStatus.CLOSED, R.drawable.ic_visibility_off_red_24dp);
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_ALL, R.drawable.ic_visibility_green_24dp);
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_FRONT_BACK, R.drawable.ic_visibility_white_24dp);
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_DISABLED, R.drawable.ic_visibility_off_gray_24dp);
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_CLOSED, R.drawable.ic_visibility_off_red_24dp);
 ```
+
+### Kotlin Example
+```kotlin
+val visionWidget: VisionWidget = findViewById(R.id.widget_vision)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.NORMAL, R.drawable.ic_visibility_white_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.DISABLED, R.drawable.ic_visibility_off_gray_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.CLOSED, R.drawable.ic_visibility_off_red_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_ALL, R.drawable.ic_visibility_green_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_FRONT_BACK, R.drawable.ic_visibility_white_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_DISABLED, R.drawable.ic_visibility_off_gray_24dp)
+visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_CLOSED, R.drawable.ic_visibility_off_red_24dp)
+```
+
 ### APIs
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `public void setVisionIcon(@NonNull VisionSystemStatus status, @DrawableRes int resourceId)` - Sets the icon to the given image when the VisionSystemStatus is the given value.
-* `public void setVisionIcon(@NonNull VisionSystemStatus status, @Nullable Drawable drawable)` - Sets the icon to the given image when the VisionSystemStatus is the given value.
-* `@Nullable public Drawable getVisionIcon(@NonNull VisionSystemStatus status)` - Gets the image that the icon will change to when the VisionSystemStatus is the given value.
-* `public void setAvoidanceIcon(@NonNull AvoidanceSensorStatus status, @DrawableRes int resourceId)` - Sets the icon to the given image when the AvoidanceSensorStatus is the given value.
-* `public void setAvoidanceIcon(@NonNull AvoidanceSensorStatus status, @Nullable Drawable drawable)` - Sets the icon to the given image when the AvoidanceSensorStatus is the given value.
-* `@Nullable public Drawable getAvoidanceIcon(@NonNull AvoidanceSensorStatus status)` - Gets the image that the icon will change to when the AvoidanceSensorStatus is the given value.
-* `public void setIconBackground(@DrawableRes int resourceId)` - Sets the background of the icon to the given image.
-* `public void setIconBackground(@Nullable Drawable drawable)` - Sets the background of the icon to the given image.
-* `@Nullable public Drawable getIconBackground()` - Gets the background of the icon.
+* `fun setVisionIcon(status: VisionWidgetModel.VisionSystemStatus, @DrawableRes resourceId: Int)` - Set the icon to the given image when the VisionSystemStatus is the given value.
+* `fun setVisionIcon(status: VisionWidgetModel.VisionSystemStatus, drawable: Drawable?)` - Set the icon to the given image when the VisionSystemStatus is the given value.
+* `fun getVisionIcon(status: VisionWidgetModel.VisionSystemStatus): Drawable?` - Get the image that the icon will change to when the VisionSystemStatus is the given value.
+* `fun setIconBackground(@DrawableRes resourceId: Int)` - Set the background of the icon to the given image.
+* `var iconBackground: Drawable?` - The background of the icon to the given image.
+* `var disconnectedStateIconColor: Int` - The color of the vision icon when the product is disconnected.
 </details>
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. The vision widget provides the following hooks
+1. `VisionWidgetState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : VisionWidgetState()` - Event when product is connected or disconnected.
+  * `data class VisionSystemStatusUpdate(val visionSystemStatus: VisionWidgetModel.VisionSystemStatus) : VisionWidgetState()` - Event when the VisionSystemStatus is updated
+  * `data class UserAvoidanceEnabledUpdate(val isUserAvoidanceEnabled: Boolean) : VisionWidgetState()` - Event when user avoidance is enabled or disabled.
+  * `data class VisibilityUpdate(val isVisible: Boolean) : VisionWidgetState()` - Event when the visibility of the widget changes based on whether the product supports it or not.
+
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<VisionWidgetState>`

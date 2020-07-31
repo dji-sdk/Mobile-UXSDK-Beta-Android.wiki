@@ -222,12 +222,12 @@ The RTK Satellite Status Widget displays the connection status of the RTK Refere
 
 |Image|Status Item|Description|
 |---|---|---|
-|[[/images/widgets/rtk/orientation.png\|RTK Widget\|width=300px]]|Orientation|The orientation of the aircraft. Displays as an image with on and off states for older products and text for newer products.|
-|[[/images/widgets/rtk/positioning.png\|RTK Widget\|width=300px]]|Positioning|The positioning of the aircraft.|
-|[[/images/widgets/rtk/coordinates.png\|RTK Widget\|width=300px]]|Coordinates|The latitude, longitude, and altitude of the aircraft and base station or network receiver|
-|[[/images/widgets/rtk/course-angle.png\|RTK Widget\|width=300px]]|Course Angle|The heading of the aircraft.|
-|[[/images/widgets/rtk/satellite-counts.png\|RTK Widget\|width=300px]]|Satellite Counts|The number of satellites detected by each receiver for each of the satellite providers. The Antenna 2 column will only appear on products with two antennae attached to the aircraft.|
-|[[/images/widgets/rtk/standard-deviation.png\|RTK Widget\|width=300px]]|Standard Deviation|The standard deviation of location accuracy for the latitude, longitude, and altitude. Only supported by Phantom 4 RTK.|
+|[[/images/widgets/rtk/orientation.png\|RTK Widget\|width=500px]]|Orientation|The orientation of the aircraft. Displays as an image with on and off states for older products and text for newer products.|
+|[[/images/widgets/rtk/positioning.png\|RTK Widget\|width=500px]]|Positioning|The positioning of the aircraft.|
+|[[/images/widgets/rtk/coordinates.png\|RTK Widget\|width=500px]]|Coordinates|The latitude, longitude, and altitude of the aircraft and base station or network receiver|
+|[[/images/widgets/rtk/course-angle.png\|RTK Widget\|width=500px]]|Course Angle|The heading of the aircraft.|
+|[[/images/widgets/rtk/satellite-counts.png\|RTK Widget\|width=500px]]|Satellite Counts|The number of satellites detected by each receiver for each of the satellite providers. The Antenna 2 column will only appear on products with two antennae attached to the aircraft.|
+|[[/images/widgets/rtk/standard-deviation.png\|RTK Widget\|width=500px]]|Standard Deviation|The standard deviation of location accuracy for the latitude, longitude, and altitude. Only supported by Phantom 4 RTK.|
 
 ## Usage
 ```xml

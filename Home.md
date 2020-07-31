@@ -9,6 +9,6 @@ The DJI UX SDK provides UI elements that have these core functionalities, and he
 
 With the UX SDK 5 Beta version we are introducing an easy way to customize all the UI elements, as well as extend the base classes to build your own custom widgets. You can see the [[UX SDK 5.0 Overview | UX-SDK-5.0-Overview]] to understand the basic concepts used to build the UX SDK and follow the [[Sample App Tutorial | Sample-Application-Tutorial]] to get started with the sample code provided.
 
-In Beta 3, we are splitting UX SDK into multiple modules so a developer can pick and choose only the features that they need. For more information on how to include the modules, see the [[installation|Installation]] guide wiki. The [[modules|UX-SDK-Modules]] wiki contains information on what each module provides.
+In Beta 4, we are splitting UX SDK into multiple modules so a developer can pick and choose only the features that they need. For more information on how to include the modules, see the [[installation|Installation]] guide wiki. The [[modules|UX-SDK-Modules]] wiki contains information on what each module provides.
 
 As always, the DJI Dev Team is committed to improving your developer experience. Please follow our guidelines on the [[How to Contribute | How-to-Contribute]] page on our wiki for filling out any bugs or feature requests, or contributing to the code base. If you have any other questions, please send an email to dev@dji.com. We recommend frequently checking this repository for changes and new releases. 

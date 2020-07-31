@@ -15,7 +15,7 @@ allprojects {
 ```
 dependencies {
   ...
-  implementation 'com.github.dji-sdk:Mobile-UXSDK-Beta-Android:v0.3.1'
+  implementation 'com.github.dji-sdk:Mobile-UXSDK-Beta-Android:v0.1.0'
 }
 ```
 3. Ensure your app-level `build.gradle` file includes the `packagingOptions`, `dexOptions` and `compileOptions` as specified [here](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/blob/master/android-uxsdk-beta/build.gradle).

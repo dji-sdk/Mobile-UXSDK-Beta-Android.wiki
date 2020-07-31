@@ -30,6 +30,7 @@
         * [[List Item Label Button | List-Item-Label-Button-Widget ]]
         * [[List Item Edit Text Button | List-Item-Edit-Text-Button-Widget]]
         * [[List Item Radio Button | List-Item-Radio-Button-Widget]]
+        * [[List Item Switch | List-Item-Switch-Widget]]
   * [[UX SDK Modules|UX-SDK-Modules]]
 </details>
 
@@ -40,20 +41,30 @@
   * [[Dashboard|Dashboard-Widget]]
     * [[Compass|Compass-Widget]]
     * [[Altitude|Altitude-Widget]]
+    * [[AMSL Altitude|AMSL-Altitude-Widget]]
     * [[Distance Home|Distance-Home-Widget]]
     * [[Distance RC|Distance-RC-Widget]]
     * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
     * [[Vertical Velocity|Vertical-Velocity-Widget]]
     * [[VPS|VPS-Widget]]
   * [[FPV|FPV-Widget]]
-    * [[FPV Interaction|FPV-Interaction-Widget]]
   * [[Remaining Flight Time|Remaining-Flight-Time-Widget]]
   * [[System Status List|System-Status-List-Widget]]
+    * [[eMMC Status | eMMC-Status-List-Item-Widget]] 
     * [[Flight Mode | Flight-Mode-List-Item-Widget]]
     * [[Max Altitude | Max-Altitude-List-Item-Widget]]
+    * [[Max Flight Distance | Max-Flight-Distance-List-Item-Widget]]
+    * [[Novice Mode | Novice-Mode-List-Item-Widget]]
+    * [[Overview | Overview-List-Item-Widget]]
+    * [[RC Battery | RC-Battery-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
+    * [[Return-to-home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
     * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
+    * [[SSD Status | SSD-Status-List-Item-Widget]]
+    * [[Travel Mode | Travel-Mode-List-Item-Widget]]
+    * [[Unit Type | Unit-Type-List-Item-Widget]]
   * [[Top Bar|Top-Bar-Panel-Widget]]
+    * [[AirSense|Airsense-widget]]
     * [[Battery|Battery-Widget]]
     * [[Connection|Connection-Widget]]
     * [[Flight Mode|Flight-Mode-Widget]]
@@ -80,6 +91,7 @@
       * [[Photo Video Switch|Photo-Video-Switch-Widget]]
   * [[Focus Exposure Switch|Focus-Exposure-Switch-Widget]]
   * [[Focus Mode|Focus-Mode-Widget]]
+  * [[FPV Interaction|FPV-Interaction-Widget]]
   
 </details>
 
@@ -94,6 +106,14 @@
     * [[ISO-EI|Camera-Config-ISO-and-EI-Widget]]
     * [[Storage|Camera-Config-Storage-widget]]
     * [[SSD|Camera-Config-ssd-widget]]
+
+</details>
+
+<details>
+<summary markdown="span"> Intelligent Flight Module </summary>
+
+  * [[Return Home|Return-Home-Widget]]
+  * [[Take Off|Take-Off-Widget]]
 
 </details>
 

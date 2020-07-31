@@ -8,7 +8,7 @@ The icon shows if the vision positioning system is enabled or disabled and the v
 
 ## Usage
 ```xml
-<dji.ux.beta.widget.vps.VPSWidget
+<dji.ux.beta.core.widget.vps.VPSWidget
     android:id="@+id/widget_vps"
     android:layout_width="284dp"
     android:layout_height="64dp"/>
@@ -20,7 +20,7 @@ The UI elements can be customized to match the style of the user's application.
 
 ### XML Example
 ```xml
-<dji.ux.beta.widget.vps.VPSWidget
+<dji.ux.beta.core.widget.vps.VPSWidget
     android:id="@+id/widget_vps"
     android:layout_width="284dp"
     android:layout_height="64dp"

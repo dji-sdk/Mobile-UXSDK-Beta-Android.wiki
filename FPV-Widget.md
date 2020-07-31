@@ -1,17 +1,19 @@
-The FPVWidget shows the video feed from the camera. 
+The FPVWidget shows the video feed from the camera. The size of the FPVWidget will automatically adjust to match the current aspect ratio or resolution of the camera.
 
-[[/images/widgets/fpv/fpv.png|FPVWidget]]
+[[/images/widgets/fpv/fpv.png|FPV|width=300px]]
 
 In addition, the following overlays are available:
 
-| Image | Description |
-| ---- | ----------- |
-| [[/images/widgets/fpv/camera-name.png]] | A text view which displays the camera name on top of the video feed. |
-| [[/images/widgets/fpv/camera-side.png]] | A text view which displays the camera side (port or starboard) on top of the video feed when applicable. |
-| [[/images/widgets/fpv/grid-lines.png]] | The grid line overlay which will show the GridLineView on top of the video feed. |
-| [[/images/widgets/fpv/center-point.png]] | The center point overlay which will show the CenterPointView on top of the video feed. |
+|Overlay&nbsp;Name| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Image&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description |
+| ---- | ---- | ----------- |
+|Camera Name| [[/images/widgets/fpv/fpv_cameraname.png\|Camera Name\|width=300px]] | A text view which displays the camera name on top of the video feed. |
+|Camera Side| [[/images/widgets/fpv/fpv_cameraside.png\|Camera Side\|width=300px]] | A text view which displays the camera side (port or starboard) on top of the video feed when applicable. |
+|Grid Lines| [[/images/widgets/fpv/fpv_gridlines.png\|Grid Lines\|width=300px]] | The grid line overlay which will show the GridLineView on top of the video feed. |
+|Center Point| [[/images/widgets/fpv/fpv_centerpoint.png\|Center Point\|width=300px]] | The center point overlay which will show the CenterPointView on top of the video feed. |
 
-This widget also contains an instance of FPVInteractionWidget.
+When the product is disconnected, the video feed is switched to grayscale.
+
+[[/images/widgets/fpv/fpv_disconnected.png|Disconnected|width=300px]]
 
 ## Usage
 ```xml
@@ -21,11 +23,8 @@ This widget also contains an instance of FPVInteractionWidget.
         android:layout_height="match_parent" />
 ```
 
-### APIs
-* `@NonNull public FPVInteractionWidget getFPVInteractionWidget()` - Gets the [[FPV Interaction Widget|FPV-Interaction-Widget]] that is contained within the FPV Widget
-
 ## Customizations
-Each of the overlays can be enabled or disabled, and can be customized to match the style of the user's application. The FPVInteractionWidget can also be disabled or customized.
+The UI elements can be customized to match the style of the user's application. The customizations can be done using attributes in XML or programmatically using the APIs.
 
 ### XML Example
 ```xml
@@ -34,37 +33,20 @@ Each of the overlays can be enabled or disabled, and can be customized to match 
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     app:uxsdk_sourceCameraNameVisibility="true"
-    app:uxsdk_cameraNameTextAppearance="@style/CustomTheme"
-    app:uxsdk_cameraNameTextColor="@color/green"
+    app:uxsdk_cameraNameTextColor="@color/dark_green"
+    app:uxsdk_cameraNameBackgroundDrawable="@color/transparent"
     app:uxsdk_sourceCameraSideVisibility="true"
-    app:uxsdk_cameraSideTextAppearance="@style/CustomTheme"
-    app:uxsdk_cameraSideTextColor="@color/green"
+    app:uxsdk_cameraSideTextColor="@color/dark_green"
+    app:uxsdk_cameraSideBackgroundDrawable="@color/transparent"
     app:uxsdk_centerPointEnabled="true"
     app:uxsdk_centerPointType="square"
-    app:uxsdk_centerPointColor="@color/green"
+    app:uxsdk_centerPointColor="@color/dark_green"
     app:uxsdk_gridLinesEnabled="true"
     app:uxsdk_gridLineType="parallel"
-    app:uxsdk_gridLineColor="@color/green" />
+    app:uxsdk_gridLineColor="@color/dark_green" />
 ```
 
-### Java Example
-```java
-FPVWidget fpvWidget = findViewById(R.id.widget_fpv);
-fpvWidget.setCameraSourceNameVisibility(true);
-fpvWidget.setCameraNameTextAppearance(R.style.CustomTheme);
-fpvWidget.setCameraNameTextColor(getResources().getColor(R.color.green));
-fpvWidget.setCameraSourceSideVisibility(true);
-fpvWidget.setCameraSideTextAppearance(R.style.CustomTheme);
-fpvWidget.setCameraSideTextColor(getResources().getColor(R.color.green));
-fpvWidget.setCenterPointEnabled(true);
-fpvWidget.getCenterPointView().setType(CenterPointView.CenterPointType.SQUARE);
-fpvWidget.getCenterPointView().setColor(getResources().getColor(R.color.green));
-fpvWidget.setGridLinesEnabled(true);
-fpvWidget.getGridLineView().setType(GridLineView.GridLineType.PARALLEL);
-fpvWidget.getGridLineView().setLineColor(getResources().getColor(R.color.green));
-```
-
-[[/images/widgets/fpv/customizations.png|FPVWidget]]
+[[/images/widgets/fpv/fpv_customized.png|FPV Customizations|width=300px]]
 
 ### Attributes
 <details> 
@@ -81,6 +63,8 @@ fpvWidget.getGridLineView().setLineColor(getResources().getColor(R.color.green))
 * `uxsdk_cameraSideTextSize` - Set the text size of the camera side text view.
 * `uxsdk_cameraSideTextColor` - Set the text color for the camera side text view.
 * `uxsdk_cameraSideBackgroundDrawable` - Set the background for the camera side text view.
+* `uxsdk_cameraDetailsVerticalAlignment` - Set the vertical alignment of the camera name and side.
+* `uxsdk_cameraDetailsHorizontalAlignment` - Set the horizontal alignment of the camera name and side.
 * `uxsdk_gridLineType` - Set the type of grid line. Choose from three options: "none", "parallel", "parallelDiagonal".
 * `uxsdk_gridLineColor` - Set the color of the grid lines.
 * `uxsdk_gridLineWidth` - Set the width of the grid lines.
@@ -89,69 +73,98 @@ fpvWidget.getGridLineView().setLineColor(getResources().getColor(R.color.green))
 * `uxsdk_centerPointType` - Set the type of center point. Choose from eight options: "none", "standard", "cross", "narrowCross", "frame", "frameAndCross", "square", "squareAndCross".
 * `uxsdk_centerPointColor` - Set the color of the center point.
 * `uxsdk_centerPointEnabled` - Set whether the center point is enabled.
-* `uxsdk_interactionEnabled` - Set whether interaction is enabled. This shows or hides the FPVInteractionWidget.
+* `uxsdk_onStateChange` - The ID of the [[FPV Interaction Widget|FPV-Interaction-Widget]] that should react when this widget changes state.
 </details>
+
+### Java Example
+```java
+FPVWidget fpvWidget = findViewById(R.id.widget_fpv);
+fpvWidget.setCameraSourceNameVisible(true);
+fpvWidget.setCameraNameTextColor(getResources().getColor(R.color.dark_green));
+fpvWidget.setCameraNameTextBackground(new ColorDrawable(getResources().getColor(R.color.transparent)));
+fpvWidget.setCameraSourceNameVisible(true);
+fpvWidget.setCameraSideTextColor(getResources().getColor(R.color.dark_green));
+fpvWidget.setCameraSideTextBackground(new ColorDrawable(getResources().getColor(R.color.transparent)));
+fpvWidget.setCenterPointEnabled(true);
+fpvWidget.getCenterPointView().setType(CenterPointView.CenterPointType.SQUARE);
+fpvWidget.getCenterPointView().setColor(getResources().getColor(R.color.dark_green));
+fpvWidget.setGridLinesEnabled(true);
+fpvWidget.getGridLineView().setType(GridLineView.GridLineType.PARALLEL);
+fpvWidget.getGridLineView().setLineColor(getResources().getColor(R.color.dark_green));
+```
+
+### Kotlin Example
+```kotlin
+val fpvWidget: FPVWidget = findViewById(R.id.widget_fpv)
+fpvWidget.isCameraSourceNameVisible = true
+fpvWidget.cameraNameTextColor = resources.getColor(R.color.dark_green)
+fpvWidget.cameraNameTextBackground = ColorDrawable(resources.getColor(R.color.transparent))
+fpvWidget.isCameraSourceNameVisible = true
+fpvWidget.cameraSideTextColor = resources.getColor(R.color.dark_green)
+fpvWidget.cameraSideTextBackground = ColorDrawable(resources.getColor(R.color.transparent))
+fpvWidget.isCenterPointEnabled = true
+fpvWidget.centerPointView.type = CenterPointView.CenterPointType.SQUARE
+fpvWidget.centerPointView.color = resources.getColor(R.color.dark_green)
+fpvWidget.isGridLinesEnabled = true
+fpvWidget.gridLineView.type = GridLineView.GridLineType.PARALLEL
+fpvWidget.gridLineView.lineColor = resources.getColor(R.color.dark_green)
+```
 
 ### FPVWidget APIs
 <details> 
 <summary markdown="span">List of the fpv customization APIs</summary>
 
-* `public void setVideoSource(@NonNull SettingDefinitions.VideoSource videoSource)` - Set the video source. Choose from three options: AUTO, PRIMARY, SECONDARY. By default, the video source is set to AUTO if it is not specified.
-* `@NonNull public SettingDefinitions.VideoSource getVideoSource()` - Get the video source.
-* `@NonNull public Flowable<String> getCameraName()` - Get the name of the current camera.
-* `public void setCameraSourceNameVisibility(boolean isVisible)` - Shows or hides the video feed source's camera name on the video feed.
-* `public boolean isCameraSourceNameVisible()` - Get whether the video feed source's camera name is visible on the video feed.
-* `public void setCameraSourceSideVisibility(boolean isVisible)` - Shows or hides the side (starboard / port) of the camera on the video feed. Only works on aircraft that support multiple gimbals.
-* `public boolean isCameraSourceNameVisible()` - Get whether the video feed source's camera side is visible on the video feed.
-* `public void setCameraNameTextAppearance(@StyleRes int textAppearance)` - Set text appearance of the camera name text view.
-* `public void setCameraNameTextColor(@NonNull ColorStateList colorStateList)` - Set text color state list for the camera name text view.
-* `public void setCameraNameTextColor(@ColorInt int color)` - Set the text color for the camera name text view.
-* `@Nullable public ColorStateList getCameraNameTextColors()` - Get current text color state list of the camera name text view.
-* `@ColorInt public int getCameraNameTextColor()` - Get current text color of the camera name text view.
-* `public void setCameraNameTextSize(@Dimension float textSize)` - Set the text size of the camera name text view.
-* `@Dimension public float getCameraNameTextSize()` - Get current text size of the camera name text view.
-* `public void setCameraNameTextBackground(@Nullable Drawable drawable)` - Set the background for the camera name text view.
-* `@Nullable public Drawable getCameraNameTextBackground()` - Get current background of the camera name text view.
-* `public void setCameraSideTextAppearance(@StyleRes int textAppearance)` - Set text appearance of the camera side text view.
-* `public void setCameraSideTextColor(@NonNull ColorStateList colorStateList)` - Set text color state list for the camera side text view.
-* `public void setCameraSideTextColor(@ColorInt int color)` - Set the text color for the camera side text view.
-* `@Nullable public ColorStateList getCameraSideTextColors()` - Get current text color state list of the camera side text view.
-* `@ColorInt public int getCameraSideTextColor()` - Get current text color of the camera side text view.
-* `public void setCameraSideTextSize(@Dimension float textSize)` - Set the text size of the camera side text view.
-* `@Dimension public float getCameraSideTextSize()` - Get current text size of the camera side text view.
-* `public void setCameraSideTextBackground(@Nullable Drawable drawable)` - Set the background for the camera side text view.
-* `@Nullable public Drawable getCameraSideTextBackground()` - Get current background of the camera side text view.
-* `@NonNull public GridLineView getGridLineView()` - Gets the GridLineView so it can be customized. See "GridLineView APIs" section below for the full list of customizations.
-* `@NonNull public CenterPointView getCenterPointView()` - Gets the CenterPointView so it can be customized. See "CenterPointView APIs" section below for the full list of customizations.
-* `public void setGridLinesEnabled(boolean isGridLinesEnabled)` - Set whether the grid lines are enabled.
-* `public boolean isGridLinesEnabled()` - Get whether the grid lines are enabled.
-* `public void setCenterPointEnabled(boolean isCenterPointEnabled)` - Set whether the center point is enabled.
-* `public boolean isCenterPointEnabled()` - Get whether the center point is enabled.
-* `public void setInteractionEnabled(boolean isInteractionEnabled)` - Set whether interaction is enabled. This shows or hides the FPVInteractionWidget.
-* `public boolean isInteractionEnabled()` - Get whether interaction is enabled.
+* `var videoSource: SettingDefinitions.VideoSource?` - The video source. Choose from three options: AUTO, PRIMARY, SECONDARY. By default, the video source is set to AUTO if it is not specified.
+* `val cameraName: Flowable<String>` - The name of the current camera.
+* `var isCameraSourceNameVisible: Boolean` - Whether the video feed source's camera name is visible on the video feed.
+* `var isCameraSourceSideVisible: Boolean` - Whether the video feed source's camera side is visible on the video feed.
+* `var cameraNameTextColors: ColorStateList?` - The text color state list of the camera name text view.
+* `var cameraNameTextColor: Int` - The text color of the camera name text view.
+* `var cameraNameTextSize: Float` - The text size of the camera name text view.
+* `var cameraNameTextBackground: Drawable?` - The background for the camera name text view.
+* `var cameraSideTextColors: ColorStateList?` - The text color state list of the camera side text view.
+* `var cameraSideTextColor: Int` - The text color of the camera side text view.
+* `var cameraSideTextSize: Float` - The text size of the camera side text view.
+* `var cameraSideTextBackground: Drawable?` - The background of the camera side text view.
+* `var cameraDetailsVerticalAlignment: Float` - The vertical alignment of the camera name and side text views.
+* `var cameraDetailsHorizontalAlignment: Float` - The horizontal alignment of the camera name and side text views.
+* `val gridLineView: GridLineView` - The GridLineView shown in this widget. See "GridLineView APIs" section below for the full list of customizations.
+* `val centerPointView: CenterPointView` - The CenterPointView shown in this widget. See "CenterPointView APIs" section below for the full list of customizations.
+* `var isGridLinesEnabled: Boolean` - Whether the grid lines are enabled.
+* `var isCenterPointEnabled: Boolean` - Whether the center point is enabled.
+* `var stateChangeCallback: FPVStateChangeCallback?` - Callback for when the camera state is updated. This can be used to link the widget to an FPVInteractionWidget.
+* `fun setCameraNameTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the camera name text view.
+* `fun setCameraSideTextAppearance(@StyleRes textAppearance: Int)` - Set the text appearance of the camera side text view.
 </details>
 
 ### GridLineView APIs
 <details> 
 <summary markdown="span">List of the grid line customization APIs</summary>
 
-* `public void setType(@NonNull final GridLineType type)` - Set the type of grid line. Choose from three options: NONE, PARALLEL, PARALLEL_DIAGONAL.
-* `@NonNull public GridLineType getType()` - Get the type of grid line.
-* `@ColorInt public int getLineColor()` - Get the color of the grid lines.
-* `public void setLineColor(@ColorInt int lineColor)` - Set the color of the grid lines.
-* `public float getLineWidth()` - Get the width of the grid lines.
-* `public void setLineWidth(float lineWidth)` - Set the width of the grid lines.
-* `public int getNumberOfLines()` - Get the number of lines drawn both horizontally and vertically on the screen, including the two border lines.
-* `public void setNumberOfLines(int numLines)` - Set the number of lines drawn both horizontally and vertically on the screen, including the two border lines.
+* `var type: GridLineType` - The type of grid line. Choose from three options: NONE, PARALLEL, PARALLEL_DIAGONAL.
+* `var lineColor: Int` - The color of the grid lines.
+* `var lineWidth: Float` - The width of the grid lines.
+* `var numberOfLines: Int` - The number of lines drawn both horizontally and vertically on the screen, including the two border lines.
 </details>
 
 ### CenterPointView APIs
 <details> 
 <summary markdown="span">List of the center point customization APIs</summary>
 
-* `public void setType(@NonNull final CenterPointType type)` - Set the type of center point. Choose from eight options: NONE, STANDARD, CROSS, NARROW_CROSS, FRAME, FRAME_AND_CROSS, SQUARE, SQUARE_AND_CROSS.
-* `@NonNull public CenterPointType getType()` - Get the type of center point.
-* `public void setColor(@ColorInt int color)` - Set the color of the center point.
-* `@ColorInt public int getColor()` - Get the color of the center point.
-* `public void setImageForType(@NonNull CenterPointType type, @DrawableRes int drawableId)` - Sets a new drawable to display when the center point is set to the given type.
+* `var type: CenterPointType` - The type of center point. Choose from eight options: NONE, STANDARD, CROSS, NARROW_CROSS, FRAME, FRAME_AND_CROSS, SQUARE, SQUARE_AND_CROSS.
+* `var color: Int` - The color of the center point.
+* `@JvmStatic fun setImageForType(type: CenterPointType, @DrawableRes drawableId: Int)` - Sets a new drawable to display when the center point is set to the given type.
 </details>
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. The Take Off widget provides the following hooks
+1. `FPVWidgetState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : FPVWidgetState()` - Event when product is connected or disconnected.
+  * `data class OrientationUpdate(val orientation: SettingsDefinitions.Orientation) : FPVWidgetState()` - Event when the camera orientation changes.
+  * `data class VideoFeedSourceUpdate(val videoFeed: DJICodecManager.VideoSource) : FPVWidgetState()` - Event when the video source is updated.
+  * `data class FPVSizeUpdate(val width: Int, val height: Int) : FPVWidgetState()` - Event when the FPV size is updated.
+  * `data class CameraNameUpdate(val cameraName: String) : FPVWidgetState()` - Event when the camera name is updated.
+  * `data class CameraSideUpdate(val cameraSide: CameraSide) : FPVWidgetState()` - Event when the camera side is updated.
+  * `data class VideoFeedUpdate(val videoBuffer: ByteArray?, val size: Int) : FPVWidgetState()` - Event when the video feed is updated.
+
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<FPVWidgetState>`
