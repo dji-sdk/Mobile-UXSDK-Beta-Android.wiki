@@ -10,7 +10,7 @@ For bigger changes like adding a feature or changing a public API, we recommend 
 
 The core team members may add additional features at their discretion after an internal review. 
 
-_**Note:** The core team is already working on the legacy widgets and panels that are present in UXSDK 4.12._
+_**Note:** The core team is already working on the legacy widgets and panels that are present in the latest version of UXSDK 4.x._
 
 ## Code Style Guide
 All contributors must follow this [[style guide|Code-Style-Guide]].
