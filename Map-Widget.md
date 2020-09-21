@@ -41,7 +41,7 @@ The Map Widget displays the aircraft's state and nearby fly zones. It also inclu
 You have a choice of multiple map providers for use in the map widget, but you must add your own API keys to your app's `AndroidManifest.xml`. Currently the Map Widget supports the following providers:
 ### Google Maps
 Follow Google's [Get API Key](https://developers.google.com/maps/documentation/android-sdk/signup#use-key) documentation to get a Google Maps API key and add it to your app's `AndroidManifest.xml`
-Then call `MapWidget.initGoogleMap(OnMapReadyListener)` or add `app:mapProvider="GoogleMap"` to the MapWidget item in your layout file.
+Then call `MapWidget.initGoogleMap(OnMapReadyListener)` or add `app:uxsdk_mapProvider="GoogleMap"` to the MapWidget item in your layout file.
 
 Additionally, the following lifecycle methods in your activity must call the corresponding methods in MapWidget in order for the map to render correctly: `onCreate(Bundle)`, `onResume()`, `onPause()`, `onDestroy()`, `onSaveInstanceState(Bundle)`, and `onLowMemory()`.
 
@@ -54,28 +54,27 @@ Follow HERE's [Authentication Guide](https://developer.here.com/documentation/an
 
 You will also need to download their SDK from your project's page and add it to your libs folder (See their [Sample Application](https://developer.here.com/documentation/android-premium/topics/app-simple.html) guide for more details), then add the following dependency to your `build.gradle`:
 ```
-api 'com.here.android:HERE-sdk:3.8.0@aar'
+api 'com.here.android:HERE-sdk:3.15.0@aar'
 ```
 
-Then call `MapWidget.initHereMap(OnMapReadyListener)` or add `app:mapProvider="HereMap"` to the MapWidget item in your layout file.
+Then call `MapWidget.initHereMap(OnMapReadyListener)` or add `app:uxsdk_mapProvider="HereMap"` to the MapWidget item in your layout file.
 
 **Note**: Please check their [System Requirements](https://developer.here.com/documentation/android-premium/topics/system-requirements.html). Currently, HERE Android SDK does not support x86 and x86_64 devices.
 
 ### Gaode Maps
 Follow Gaode's [Get Key](http://lbs.amap.com/api/android-sdk/guide/create-project/get-key) documentation to get your API key and follow their [Create Android Studio Project - Integrated SDK through Gradle](http://lbs.amap.com/api/android-sdk/guide/create-project/android-studio-create-project) documentation to add the following dependencies to your `build.gradle`:
 ```
-implementation 'com.amap.api:map2d:5.2.0'
-implementation 'com.amap.api:3dmap:5.5.0'
-implementation 'com.amap.api:search:5.5.0'
-implementation 'com.amap.api:location:3.6.1'
+implementation 'com.amap.api:3dmap:6.9.2'
+implementation 'com.amap.api:search:6.9.2'
+implementation 'com.amap.api:location:4.7.0'
 ```
 
-Then call `MapWidget.initAMap(OnMapReadyListener)` or add `app:mapProvider="AMap"` to the MapWidget item in your layout file.
+Then call `MapWidget.initAMap(OnMapReadyListener)` or add `app:uxsdk_mapProvider="AMap"` to the MapWidget item in your layout file.
 
 ### Mapbox
 Follow Mapbox's [First Steps Guide](https://docs.mapbox.com/help/tutorials/first-steps-android-sdk/) to get a Mapbox account and access token.
 
-Then call `initMapboxMap(@Nullable final OnMapReadyListener listener, @NonNull String mapboxAccessToken)` or add `app:mapProvider="MapBox"` and `mapBoxToken="<token>"` to the MapWidget item in your layout file.
+Then call `initMapboxMap(@Nullable final OnMapReadyListener listener, @NonNull String mapboxAccessToken)` or add `app:uxsdk_mapProvider="MapBox"` and `app:uxsdk_mapBoxToken="<token>"` to the MapWidget item in your layout file.
 
 Additionally, the following lifecycle methods in your activity must call the corresponding methods in MapWidget in order for the map to render correctly: `onCreate(Bundle)`, `onResume()`, `onPause()`, `onDestroy()`, `onSaveInstanceState(Bundle)`, and `onLowMemory()`.
 
