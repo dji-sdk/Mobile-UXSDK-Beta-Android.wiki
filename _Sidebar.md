@@ -3,8 +3,6 @@
 
   * [[Installation|Installation]]
   * [[Sample Application Tutorial|Sample-Application-Tutorial]]
-  * [[How to Contribute|How-to-contribute]]
-  * [[Code of Conduct|Code-of-conduct]]
   * [[Code Style Guide|Code-Style-Guide]]
 </details>
 
