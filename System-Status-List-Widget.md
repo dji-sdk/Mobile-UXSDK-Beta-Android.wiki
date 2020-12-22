@@ -13,7 +13,7 @@ In beta 4 release, it consists of 11 widgets:
 * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
 * [[SSD Status | SSD-Status-List-Item-Widget]]
 * [[Travel Mode | Travel-Mode-List-Item-Widget]]
-* [[Unit Type | Unit-Type-List-Item-Widget]]
+* [[Unit Mode | Unit-Mode-List-Item-Widget]]
 
 <kbd>[[/images/panels/systemstatuslist/list.png\|systemstatuslist\|width=700px]]</kbd> 
 
@@ -92,7 +92,7 @@ The UI elements can be customized to match the style of the user's application. 
   *  max_altitude
   *  max_flight_distance
   *  travel_mode
-  *  unit_type
+  *  unit_mode
   *  ssd_status
   *  novice_mode
   *  overview_status

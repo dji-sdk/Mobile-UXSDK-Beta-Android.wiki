@@ -105,11 +105,11 @@ videoSignalWidget.disconnectedStateIconColor = resources.getColor(R.color.uxsdk_
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. 
 The video signal widget provides the following hooks
-1. `VideoSignalWidgetState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : VideoSignalWidgetState()` - Event when product is connected or disconnected.
-   * `data class VideoSignalQualityUpdate(val signalValue: Int) : VideoSignalWidgetState()` - Event when signal quality is updated.
-   * `data class LightbridgeFrequencyBandUpdate(val frequencyBandType: LightbridgeFrequencyBand) : VideoSignalWidgetState()` - Event when Lightbridge frequency band type is updated.
-   * `data class WiFiFrequencyBandUpdate(val frequencyBandType: WiFiFrequencyBand) : VideoSignalWidgetState()` - Event when WiFi frequency band type is updated.
-   * `data class OcuSyncFrequencyBandUpdate(val frequencyBandType: OcuSyncFrequencyBand) : VideoSignalWidgetState()` - Event when OcuSync frequency band type is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class VideoSignalQualityUpdated(val signalValue: Int) : ModelState()` - Event when signal quality is updated.
+   * `data class LightbridgeFrequencyBandUpdated(val frequencyBandType: LightbridgeFrequencyBand) : ModelState()` - Event when Lightbridge frequency band type is updated.
+   * `data class WiFiFrequencyBandUpdated(val frequencyBandType: WiFiFrequencyBand) : ModelState()` - Event when WiFi frequency band type is updated.
+   * `data class OcuSyncFrequencyBandUpdated(val frequencyBandType: OcuSyncFrequencyBand) : ModelState()` - Event when OcuSync frequency band type is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<VideoSignalWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.

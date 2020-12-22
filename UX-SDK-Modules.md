@@ -1,4 +1,4 @@
-Starting from Beta 3, UX SDK is now split into multiple modules. With this approach developers can pick and choose only the modules that they need. This page documents the released widgets and panels per module. More modules will be added in future releases, as well as more widgets and panels for each of the existing modules.
+UX SDK is now split into multiple modules. With this approach developers can pick and choose only the modules that they need. This page documents the released widgets and panels per module. More modules will be added in future releases, as well as more widgets and panels for each of the existing modules.
 
 ## Core Module
  |Package|Description|
@@ -8,16 +8,10 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
 <details> 
 <summary markdown="span">List of Core Widgets & Panels Released</summary>
 
-  * [[Dashboard|Dashboard-Widget]]
-    * [[Compass|Compass-Widget]]
-    * [[Altitude|Altitude-Widget]]
-    * [[AMSL Altitude|AMSL-Altitude-Widget]]
-    * [[Distance Home|Distance-Home-Widget]]
-    * [[Distance RC|Distance-RC-Widget]]
-    * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
-    * [[Vertical Velocity|Vertical-Velocity-Widget]]
-    * [[VPS|VPS-Widget]]
+  
+  * [[Compass|Compass-Widget]]
   * [[FPV|FPV-Widget]]
+  * [[Radar|Radar-Widget]]
   * [[Remaining Flight Time|Remaining-Flight-Time-Widget]]
   * [[System Status List|System-Status-List-Widget]]
     * [[eMMC Status | eMMC-Status-List-Item-Widget]] 
@@ -28,11 +22,21 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
     * [[Overview | Overview-List-Item-Widget]]
     * [[RC Battery | RC-Battery-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
-    * [[Return-to-home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
+    * [[Return-To-Home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
     * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
     * [[SSD Status | SSD-Status-List-Item-Widget]]
     * [[Travel Mode | Travel-Mode-List-Item-Widget]]
-    * [[Unit Type | Unit-Type-List-Item-Widget]]
+    * [[Unit Mode | Unit-Mode-List-Item-Widget]]
+  * [[Telemetry|Telemetry-Panel-Widget]]
+    * [[Base Telemetry| Base-Telemetry-Widget]]
+    * [[AGL Altitude|AGL-Altitude-Widget]]
+    * [[AMSL Altitude|AMSL-Altitude-Widget]]
+    * [[Distance Home|Distance-Home-Widget]]
+    * [[Distance RC|Distance-RC-Widget]]
+    * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
+    * [[Location|Location-Widget]]
+    * [[Vertical Velocity|Vertical-Velocity-Widget]]
+    * [[VPS|VPS-Widget]]
   * [[Top Bar|Top-Bar-Panel-Widget]]
     * [[AirSense|Airsense-widget]]
     * [[Battery|Battery-Widget]]
@@ -89,13 +93,13 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
 
 </details> 
 
-## Intelligent Flight Module
+## Flight Module
  |Package|Description|
 |---|---|
-| `dji.ux.beta.intelligentflight` | Contains widgets which enable semi-autonomous and autonomous flights. |
+| `dji.ux.beta.flight` | Contains widgets which enable semi-autonomous and autonomous flights. |
 
 <details> 
-<summary markdown="span">List of Intelligent Flight Widgets & Panels Released</summary>
+<summary markdown="span">List of Flight Widgets & Panels Released</summary>
 
   * [[Return Home|Return-Home-Widget]]
   * [[Take Off|Take-Off-Widget]]
@@ -114,13 +118,13 @@ Starting from Beta 3, UX SDK is now split into multiple modules. With this appro
 
 </details> 
 
-## Hardware Accessories Module
+## Accessories Module
  |Package|Description|
 |---|---|
-| `dji.ux.beta.hardwareaccessory` | Widgets for drone accessories. |
+| `dji.ux.beta.accessory` | Widgets for drone accessories. |
 
 <details> 
-<summary markdown="span">List of Hardware Accessories Widgets & Panels Released</summary>
+<summary markdown="span">List of Accessories Widgets & Panels Released</summary>
 
 * [[RTK|RTK-Widget]]
   * [[RTK Enabled Widget|RTK-Widget#rtk-enabled-widget]]

@@ -66,8 +66,8 @@ connectionWidget.connectedIcon = resources.getDrawable(R.drawable.ic_connected_c
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. 
 The Connection widget provides the following hook
-1. `ConnectionWidgetState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : ConnectionWidgetState()` - Event when product is connected or disconnected.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ConnectionWidgetState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 

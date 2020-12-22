@@ -15,6 +15,9 @@
     * [[Creating a custom Widget|UX-SDK-5.0-Overview#creating-a-custom-widget]]
   * [[WidgetModel|UX-SDK-5.0-Overview#widgetmodel]]
     * [[Creating a custom WidgetModel|UX-SDK-5.0-Overview#creating-a-custom-widgetmodel]]
+  * [[Sub Module|UX-SDK-5.0-Overview#sub-module]]
+    * [[Using a Sub Module in your custom WidgetModel|UX-SDK-5.0-Overview#using-a-sub-module-in-your-custom-widgetmodel]]
+    * [[Creating a custom Sub Module|UX-SDK-5.0-Overview#creating-a-custom-sub-module]]
   * [[DataProcessors|UX-SDK-5.0-Overview#dataprocessors]]
   * [[Global Preferences|UX-SDK-5.0-Overview#global-preferences]]
   * [[UX Keys|UX-SDK-5.0-Overview#uxkeys]]
@@ -22,6 +25,7 @@
     * [[Custom UX Keys|UX-SDK-5.0-Overview#custom-uxkeys]]
   * [[Panel Widget|Panel-Widget]]
     * [[Bar Panel Widget | Bar-Panel-Widget]]
+    * [[Freeform Panel Widget|Freeform-Panel-Widget]]
     * [[List Panel Widget|List-Panel-Widget]]
       * [[Base List Item | List-Item-Base-Widgets]]
         * [[List Item Title | List-Item-Base-Widgets#List-Item-Title-Widget]]
@@ -30,22 +34,16 @@
         * [[List Item Radio Button | List-Item-Radio-Button-Widget]]
         * [[List Item Switch | List-Item-Switch-Widget]]
   * [[UX SDK Modules|UX-SDK-Modules]]
+  * [[UX SDK Hooks|UX-SDK-Hooks]]
 </details>
 
 
 <details> 
 <summary markdown="span"> Core Module </summary>
 
-  * [[Dashboard|Dashboard-Widget]]
-    * [[Compass|Compass-Widget]]
-    * [[Altitude|Altitude-Widget]]
-    * [[AMSL Altitude|AMSL-Altitude-Widget]]
-    * [[Distance Home|Distance-Home-Widget]]
-    * [[Distance RC|Distance-RC-Widget]]
-    * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
-    * [[Vertical Velocity|Vertical-Velocity-Widget]]
-    * [[VPS|VPS-Widget]]
+  * [[Compass|Compass-Widget]]
   * [[FPV|FPV-Widget]]
+  * [[Radar|Radar-Widget]]
   * [[Remaining Flight Time|Remaining-Flight-Time-Widget]]
   * [[System Status List|System-Status-List-Widget]]
     * [[eMMC Status | eMMC-Status-List-Item-Widget]] 
@@ -56,11 +54,21 @@
     * [[Overview | Overview-List-Item-Widget]]
     * [[RC Battery | RC-Battery-List-Item-Widget]]
     * [[RC Stick Mode | RC-Stick-Mode-List-Item-Widget]]
-    * [[Return-to-home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
+    * [[Return-To-Home Altitude | Return-to-Home-Altitude-List-Item-Widget]]
     * [[SD Card Status | SD-Card-Status-List-Item-Widget]]
     * [[SSD Status | SSD-Status-List-Item-Widget]]
     * [[Travel Mode | Travel-Mode-List-Item-Widget]]
-    * [[Unit Type | Unit-Type-List-Item-Widget]]
+    * [[Unit Mode | Unit-Mode-List-Item-Widget]]
+  * [[Telemetry|Telemetry-Panel-Widget]]
+    * [[Base Telemetry| Base-Telemetry-Widget]]
+    * [[AGL Altitude|AGL-Altitude-Widget]]
+    * [[AMSL Altitude|AMSL-Altitude-Widget]]
+    * [[Distance Home|Distance-Home-Widget]]
+    * [[Distance RC|Distance-RC-Widget]]
+    * [[Horizontal Velocity|Horizontal-Velocity-Widget]]
+    * [[Location|Location-Widget]]
+    * [[Vertical Velocity|Vertical-Velocity-Widget]]
+    * [[VPS|VPS-Widget]]
   * [[Top Bar|Top-Bar-Panel-Widget]]
     * [[AirSense|Airsense-widget]]
     * [[Battery|Battery-Widget]]
@@ -108,7 +116,7 @@
 </details>
 
 <details>
-<summary markdown="span"> Intelligent Flight Module </summary>
+<summary markdown="span"> Flight Module </summary>
 
   * [[Return Home|Return-Home-Widget]]
   * [[Take Off|Take-Off-Widget]]
@@ -123,7 +131,7 @@
 </details>
 
 <details> 
-<summary markdown="span"> Hardware Accessory Module </summary>
+<summary markdown="span"> Accessory Module </summary>
 
   * [[RTK|RTK-Widget]]
 

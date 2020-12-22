@@ -36,7 +36,7 @@ The UI elements can be customized to match the style of the user's application. 
 ### XML Example
 ```xml
  <dji.ux.beta.core.widget.battery.BatteryWidget
-        android:id="@+id/widget_battery2"
+        android:id="@+id/widget_battery"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         app:uxsdk_voltageVisibility="false"
@@ -218,9 +218,9 @@ batteryWidget.setDualIcon(BatteryWidgetModel.BatteryStatus.ERROR, resources.getD
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The battery widget provides the following hooks
-1. `BatteryWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : BatteryWidgetState()` - The event when product is connected or disconnected.
-  * `data class BatteryStateUpdated(val batteryState: BatteryState) : BatteryWidgetState()` - The event when the BatteryState is updated
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - The event when product is connected or disconnected.
+  * `data class BatteryStateUpdated(val batteryState: BatteryState) : ModelState()` - The event when the BatteryState is updated
  
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<BatteryWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.

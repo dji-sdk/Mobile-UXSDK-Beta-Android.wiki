@@ -1,5 +1,7 @@
 Max Flight Distance List Item Widget is an [[EDIT BUTTON|List-Item-Edit-Text-Button-Widget#EDIT_BUTTON]] type of widget which will display the current value of the maximum flight distance up to which the drone is restricted to fly. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint. The success or failure of setting the value will be shown to the user via a toast message.
-The maximum flight restriction can be disabled using the disable button. When the restriction is disabled the widget will only show a button to enable it.
+The maximum flight restriction can be disabled using the disable button. When the restriction is disabled the widget will only show a button to enable it. 
+
+The widget will show values in feet instead of meters when the unit mode is Imperial. This can be achieved using [[Unit Mode List Item Widget| Unit-Mode-List-Item-Widget]].
 
 Following are examples of the widget states:
 
@@ -25,7 +27,7 @@ Following are examples of the widget states:
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.maxflightdistance.MaxFlightDistanceListItemWidget
+<dji.ux.beta.core.panel.listitem.maxflightdistance.MaxFlightDistanceListItemWidget
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
 ```
@@ -37,7 +39,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.maxflightdistance.MaxFlightDistanceListItemWidget
+<dji.ux.beta.core.panel.listitem.maxflightdistance.MaxFlightDistanceListItemWidget
      android:layout_width="match_parent"
      android:layout_height="wrap_content"
      android:background="@color/white"
@@ -109,18 +111,18 @@ maxFlightDistanceListItemWidget.listItemTitleTextColor = resources.getColor(R.co
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The MaxFlightDistanceListItemWidget provides the following hooks:
-1. `MaxFlightDistanceItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : MaxFlightDistanceItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentMaxFlightDistanceState(val maxFlightDistanceState: MaxFlightDistanceState) : MaxFlightDistanceItemState()` - Event when the max flight distance state is updated.
-   * `object SetMaxFlightDistanceSuccess : MaxFlightDistanceItemState()` - Event when setting the max flight distance value is successful.
-   * `data class SetMaxFlightDistanceFailed(val error: UXSDKError) : MaxFlightDistanceItemState()` - Event when setting the max flight distance value fails.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class MaxFlightDistanceStateUpdated(val maxFlightDistanceState: MaxFlightDistanceState) : ModelState()` - Event when the max flight distance state is updated.
+   * `object SetMaxFlightDistanceSuccess : ModelState()` - Event when setting the max flight distance value is successful.
+   * `data class SetMaxFlightDistanceFailed(val error: UXSDKError) : ModelState()` - Event when setting the max flight distance value fails.
 
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<MaxFlightDistanceState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object EditBeginsUpdate : WidgetUIState()` - Event when the edit text is tapped for editing.
-   * `object EditEndsUpdate : WidgetUIState()` - Event when the user completes inputting the value and hits done.
-   * `object ButtonClick : WidgetUIState()` - Event when a button is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object EditStarted : UIState()` - Event when the edit text is tapped for editing.
+   * `object EditFinished : UIState()` - Event when the user completes inputting the value and hits done.
+   * `object ButtonClicked : UIState()` - Event when a button is clicked.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

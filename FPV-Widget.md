@@ -157,14 +157,14 @@ fpvWidget.gridLineView.lineColor = resources.getColor(R.color.dark_green)
 </details>
 
 ### Hooks
-The widget provides hooks for users to add functionality based on state changes in the widget. The Take Off widget provides the following hooks
-1. `FPVWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : FPVWidgetState()` - Event when product is connected or disconnected.
-  * `data class OrientationUpdate(val orientation: SettingsDefinitions.Orientation) : FPVWidgetState()` - Event when the camera orientation changes.
-  * `data class VideoFeedSourceUpdate(val videoFeed: DJICodecManager.VideoSource) : FPVWidgetState()` - Event when the video source is updated.
-  * `data class FPVSizeUpdate(val width: Int, val height: Int) : FPVWidgetState()` - Event when the FPV size is updated.
-  * `data class CameraNameUpdate(val cameraName: String) : FPVWidgetState()` - Event when the camera name is updated.
-  * `data class CameraSideUpdate(val cameraSide: CameraSide) : FPVWidgetState()` - Event when the camera side is updated.
-  * `data class VideoFeedUpdate(val videoBuffer: ByteArray?, val size: Int) : FPVWidgetState()` - Event when the video feed is updated.
+The widget provides hooks for users to add functionality based on state changes in the widget. The FPV widget provides the following hooks
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class OrientationUpdated(val orientation: SettingsDefinitions.Orientation) : ModelState()` - Event when the camera orientation changes.
+  * `data class VideoFeedSourceUpdated(val videoFeed: DJICodecManager.VideoSource) : ModelState()` - Event when the video source is updated.
+  * `data class FPVSizeUpdated(val width: Int, val height: Int) : ModelState()` - Event when the FPV size is updated.
+  * `data class CameraNameUpdated(val cameraName: String) : ModelState()` - Event when the camera name is updated.
+  * `data class CameraSideUpdated(val cameraSide: CameraSide) : ModelState()` - Event when the camera side is updated.
+  * `data class VideoFeedUpdated(val videoBuffer: ByteArray?, val size: Int) : ModelState()` - Event when the video feed is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<FPVWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`

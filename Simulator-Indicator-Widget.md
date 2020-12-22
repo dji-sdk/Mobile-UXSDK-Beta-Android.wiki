@@ -76,13 +76,13 @@ simulatorIndicatorWidget.simulatorInactiveDrawable = resources.getDrawable(R.dra
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. 
 The Simulator Indicator widget provides two types of hooks
-1. `SimulatorIndicatorWidgetState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : SimulatorIndicatorWidgetState()` - Event when product is connected or disconnected.
-   * `data class SimulatorStateUpdated(val isActive: Boolean) : SimulatorIndicatorWidgetState()` - Event when simulator state is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class SimulatorStateUpdated(val isActive: Boolean) : ModelState()` - Event when simulator state is updated.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<SimulatorIndicatorWidgetState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object WidgetClick : WidgetUIState()` - Event when widget is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object WidgetClicked : UIState()` - Event when widget is clicked.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

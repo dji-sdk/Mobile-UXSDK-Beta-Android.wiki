@@ -19,7 +19,7 @@ Following are examples of the widget states:
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.rcstickmode.RCStickModeListItemWidget
+<dji.ux.beta.core.panel.listitem.rcstickmode.RCStickModeListItemWidget
      android:id="@+id/rc_stick_mode_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
@@ -32,7 +32,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.rcstickmode.RCStickModeListItemWidget
+<dji.ux.beta.core.panel.listitem.rcstickmode.RCStickModeListItemWidget
     android:id="@+id/rc_stick_mode_list_item"
     app:uxsdk_center_option_background_selector="@drawable/uxsdk_selector_radio_button_middle_custom"
     app:uxsdk_first_option_background_selector="@drawable/uxsdk_selector_radio_button_first_custom"
@@ -205,16 +205,16 @@ rcStickModeListItemWidget.listItemTitleTextColor = resources.getColor(R.color.bl
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The RCStickModeListItemStateWidget provides the following hooks:
-1. `RCStickModeListItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : RCStickModeListItemState()` - Event when the product is connected or disconnected.
-   * `object SetRCStickModeSuccess : RCStickModeListItemState() : RCStickModeListItemState()` - Event when the RC stick mode is set successfully.
-   * `data class SetRCStickModeFailed(val error: UXSDKError) : RCStickModeListItemState()` - Event when setting the RC stick mode fails.
-   * `data class RCStickModeUpdated(val rcStickModeState: RCStickModeState) : RCStickModeListItemState()` - Event when the RC stick mode is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `object SetRCStickModeSucceeded : RCStickModeListItemState() : ModelState()` - Event when the RC stick mode is set successfully.
+   * `data class SetRCStickModeFailed(val error: UXSDKError) : ModelState()` - Event when setting the RC stick mode fails.
+   * `data class RCStickModeUpdated(val rcStickModeState: RCStickModeState) : ModelState()` - Event when the RC stick mode is updated.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<RCStickModeListItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `data class OptionTapped(val optionIndex: Int, val optionLabel: String) : WidgetUIState()` - Event when an option is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `data class OptionSelected(val optionIndex: Int, val optionLabel: String) : UIState()` - Event when an option is clicked.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.
 

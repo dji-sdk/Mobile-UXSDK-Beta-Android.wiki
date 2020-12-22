@@ -131,17 +131,17 @@ gpsSignalWidget.satelliteCountTextColor = resources.getColor(R.color.black)
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. 
 The GPS Signal widget provides the following hooks
-1. `GPSSignalWidgetState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : GPSSignalWidgetState()` - Event when product is connected or disconnected.
-   * `data class GPSSignalQualityUpdate(val signalQuality: Int) : GPSSignalWidgetState()` - Event when signal quality is updated.
-   * `data class SatelliteCountUpdate(val satelliteCount: Int) : GPSSignalWidgetState()` - Event when satellite count is updated.
-   * `data class RTKEnabledUpdate(val rtkEnabled: Boolean) : GPSSignalWidgetState()` - Event when the RTK is enabled or disabled.
-   * `data class IsRTKAccurateUpdate(val isRTKAccurate: Boolean) : GPSSignalWidgetState()` - Event when the accuracy of the RTK is updated.
-   * `data class IsExternalGPSUsedUpdate(val isExternalGPSUsed: Boolean) : GPSSignalWidgetState()` - Event when the external GPS usage is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class GPSSignalQualityUpdated(val signalQuality: Int) : ModelState()` - Event when signal quality is updated.
+   * `data class SatelliteCountUpdated(val satelliteCount: Int) : ModelState()` - Event when satellite count is updated.
+   * `data class RTKEnabledUpdated(val rtkEnabled: Boolean) : ModelState()` - Event when the RTK is enabled or disabled.
+   * `data class RTKAccurateUpdated(val isRTKAccurate: Boolean) : ModelState()` - Event when the accuracy of the RTK is updated.
+   * `data class ExternalGPSUsedUpdated(val isExternalGPSUsed: Boolean) : ModelState()` - Event when the external GPS usage is updated.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<GPSSignalWidgetState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `GPSSignalWidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object WidgetClick : GPSSignalWidgetUIState()` - Event when the widget is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object WidgetClick : UIState()` - Event when the widget is clicked.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<GPSSignalWidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

@@ -112,9 +112,9 @@ remainingFlightTimeWidget.homeLetterColor = resources.getColor(R.color.white)
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. 
 The remaining flight time widget provides the following hooks
-1. `RemainingFlightTimeWidgetState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : RemainingFlightTimeWidgetState()` - Event when product is connected or disconnected.
-   * `data class AircraftFlying(val isAircraftFlying: Boolean) : RemainingFlightTimeWidgetState()` - Event when aircraft toggles between flying and not flying state.
-   * `data class FlightTimeDataUpdated(val remainingFlightTimeData: RemainingFlightTimeData) : RemainingFlightTimeWidgetState()` - Event when remaining flight time data is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class AircraftFlyingUpdated(val isAircraftFlying: Boolean) : ModelState()` - Event when aircraft toggles between flying and not flying state.
+   * `data class FlightTimeDataUpdated(val remainingFlightTimeData: RemainingFlightTimeData) : ModelState()` - Event when remaining flight time data is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<RemainingFlightTimeWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.

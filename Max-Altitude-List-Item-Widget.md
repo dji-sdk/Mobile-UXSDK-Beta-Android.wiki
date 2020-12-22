@@ -1,5 +1,7 @@
 Max Altitude List Item Widget is a [[EDIT|List-Item-Edit-Text-Button-Widget#EDIT]] type of widget which will display the current value of the maximum altitude that the drone is restricted to fly at. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint.
 
+The widget will show values in feet instead of meters when the unit mode is Imperial. This can be achieved using [[Unit Mode List Item Widget| Unit-Mode-List-Item-Widget]].
+
 Following are examples of the widget states:
 
 **Disconnected**
@@ -35,7 +37,7 @@ If the user modifies the maximum altitude value, to a value lower than the curre
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.maxaltitude.MaxAltitudeListItemWidget
+<dji.ux.beta.core.panel.listitem.maxaltitude.MaxAltitudeListItemWidget
      android:id="@+id/max_altitude_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
@@ -48,7 +50,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.maxaltitude.MaxAltitudeListItemWidget
+<dji.ux.beta.core.panel.listitem.maxaltitude.MaxAltitudeListItemWidget
      android:id="@+id/max_altitude_list_item"
      android:background="@color/uxsdk_gray_58"
      app:uxsdk_list_item_title_text_color="@color/black"
@@ -127,25 +129,27 @@ maxAltitudeListItem.listItemEditTextBackground = resources.getDrawable(R.drawabl
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The MaxAltitudeListItemWidget provides the following hooks:
-1. `MaxAltitudeItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : MaxAltitudeItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentMaxAltitudeState(val maxAltitudeState: MaxAltitudeState) : MaxAltitudeItemState()` - Event when the max altitude level state is updated.
-   * `object SetMaxAltitudeSuccess : MaxAltitudeItemState()` - Event when setting the max altitude value is successful.
-   * `data class SetMaxAltitudeFailed(val error: UXSDKError) : MaxAltitudeItemState()` - Event when setting the max altitude value fails.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class MaxAltitudeStateUpdated(val maxAltitudeState: MaxAltitudeState) : ModelState()` - Event when the max altitude level state is updated.
+   * `object SetMaxAltitudeSucceeded : ModelState()` - Event when setting the max altitude value is successful.
+   * `data class SetMaxAltitudeFailed(val error: UXSDKError) : ModelState()` - Event when setting the max altitude value fails.
 
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<MaxAltitudeItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object EditBeginsUpdate : WidgetUIState()` - Event when the edit text is tapped for editing.
-   * `object EditEndsUpdate : WidgetUIState()` - Event when the user completes inputting the value and hits done.
-   * `data class DialogDisplayed(val info: Any?)` - Event when a dialog is displayed.
-   * `data class DialogActionConfirm(val info: Any?)` - Event when the positive button on the dialog is clicked.
-   * `data class DialogActionDismiss(val info: Any?)` - Event when a dialog is dismissed.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object EditStarted : UIState()` - Event when the edit text is tapped for editing.
+   * `object EditFinished : UIState()` - Event when the user completes inputting the value and hits done.
+   * `data class DialogDisplayed(val info: Any?) : UIState()` - Event when a dialog is displayed.
+   * `data class DialogActionConfirmed(val info: Any?) : UIState()` - Event when the positive button on the dialog is clicked.
+   * `data class DialogActionCanceled(val info: Any?) : UIState()` - Event when the negative button on the dialog is clicked.
+   * `data class DialogDismissed(val info: Any?) : UIState()` - Event when a dialog is dismissed.
 
-The info param is an instance of MaxAltitudeItemDialogState and can be used as a dialog identifier. Its types are:
-   * `MaxAltitudeOverAlarmConfirmationDialog` - Dialog shown for advising user about flying over alarm limit.
-   * `FlightLimitNeededErrorDialog` - Dialog shown when there is a flight restriction at the flight location and user tries to set value over alarm limit.
-   * `ReturnHomeAltitudeUpdateDialog` - Dialog shown when to user sets max altitude below return to home altitude. It requests confirmation for updating return to home altitdue along with max altitude
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The info param is an instance of DialogType and can be used as a dialog identifier. Its types are
+   * `MaxAltitudeOverAlarmConfirmation` - Dialog shown when max altitude is over alarm levels.
+   * `FlightLimitNeededError` - Dialog shown when flight limit is restricted and the user tries to set a higher value.
+   * `ReturnHomeAltitudeUpdate` - Dialog shown to confirm that the user will have to update return home altitude along with max flight limit.
+
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

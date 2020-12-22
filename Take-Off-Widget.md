@@ -28,7 +28,7 @@ When the slider is dragged to the right edge of the dialog, the action described
 
 ## Usage
 ```xml
-<dji.ux.beta.intelligentflight.widget.takeoff.TakeOffWidget
+<dji.ux.beta.flight.widget.takeoff.TakeOffWidget
     android:id="@+id/widget_takeoff"
     android:layout_width="40dp"
     android:layout_height="40dp" />
@@ -40,7 +40,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.intelligentflight.widget.takeoff.TakeOffWidget
+<dji.ux.beta.flight.widget.takeoff.TakeOffWidget
         android:id="@+id/widget_take_off"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -228,23 +228,34 @@ The checkbox and button colors of the warning dialog can be customized using a c
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The Take Off widget provides the following hooks
-1. `TakeOffWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : TakeOffWidgetState()` - Event when product is connected or disconnected.
-  * `data class TakeOffLandingStateUpdated(val state: TakeOffLandingState) : TakeOffWidgetState()` - Event when TakeOffLandingState is updated.
-  * `object TakeOffStartedSuccess : TakeOffWidgetState()` - Event when aircraft takeoff is successful.
-  * `data class TakeOffStartedError(val error: UXSDKError) : TakeOffWidgetState()` - Event when aircraft takeoff fails.
-  * `object PrecisionTakeOffStartedSuccess : TakeOffWidgetState()` - Event when aircraft precision takeoff is successful.
-  * `data class PrecisionTakeOffStartedError(val error: UXSDKError) : TakeOffWidgetState()` - Event when aircraft precision takeoff fails.
-  * `object LandingStartedSuccess : TakeOffWidgetState()` - Event when aircraft landing has started successful.
-  * `data class LandingStartedError(val error: UXSDKError) : TakeOffWidgetState()` - Event when aircraft landing  has not started due to an error. 
-  * `object LandingConfirmedSuccess : TakeOffWidgetState()` - Event when landing confirmation has been sent successfully.
-  * `data class LandingConfirmedError(val error: UXSDKError) : TakeOffWidgetState()` - Event when landing confirmation was not sent due to an error.
-  * `object LandingCanceledSuccess : TakeOffWidgetState()` - Event when landing was canceled successfully.
-  * `data class LandingCanceledError(val error: UXSDKError) : TakeOffWidgetState()` - Event when landing was not canceled due to an error.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class TakeOffLandingStateUpdated(val state: TakeOffLandingState) : ModelState()` - Event when TakeOffLandingState is updated.
+  * `object TakeOffStartSucceeded : ModelState()` - Event when aircraft takeoff is successful.
+  * `data class TakeOffStartFailed(val error: UXSDKError) : ModelState()` - Event when aircraft takeoff fails.
+  * `object PrecisionTakeOffStartSucceeded : ModelState()` - Event when aircraft precision takeoff is successful.
+  * `data class PrecisionTakeOffStartFailed(val error: UXSDKError) : ModelState()` - Event when aircraft precision takeoff fails.
+  * `object LandingStartSucceeded : ModelState()` - Event when aircraft landing has started successful.
+  * `data class LandingStartFailed(val error: UXSDKError) : ModelState()` - Event when aircraft landing  has not started due to an error. 
+  * `object LandingConfirmSucceeded : ModelState()` - Event when landing confirmation has been sent successfully.
+  * `data class LandingConfirmFailed(val error: UXSDKError) : ModelState()` - Event when landing confirmation was not sent due to an error.
+  * `object LandingCancelSucceeded : ModelState()` - Event when landing was canceled successfully.
+  * `data class LandingCancelFailed(val error: UXSDKError) : ModelState()` - Event when landing was not canceled due to an error.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<TakeOffWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object WidgetClick : WidgetUIState()` - Event when widget is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+  * `object WidgetClicked : UIState()` - Event when widget is clicked.
+  * `data class DialogDisplayed(val info: Any?) : UIState()` - Event when a dialog is displayed.
+  * `data class DialogActionConfirmed(val info: Any?) : UIState()` - Event when the positive button on the dialog is clicked.
+  * `data class DialogActionCancelled(val info: Any?) : UIState()` - Event when the negative button on the dialog is clicked.
+  * `data class DialogDismissed(val info: Any?) : UIState()` - Event when a dialog is dismissed.
+  * `data class DialogCheckboxCheckChanged(val info: Any?) : UIState()` - Event when checkbox state in the dialog is changed.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The info param is an instance of DialogType and can be used as a dialog identifier. Its types are
+  *  `TakeOff` - The takeoff dialog, which is shown when the widget is clicked and the aircraft is ready to take off.
+  *  `Landing` - The landing dialog, which is shown when the widget is clicked and the aircraft is ready to land.
+  *  `LandingConfirmation` - The landing confirmation dialog, which is shown when the aircraft has paused auto-landing and is waiting for confirmation before continuing.
+  *  `UnsafeToLand` - The unsafe to land dialog, which is shown when the aircraft is auto-landing and has determined it is unsafe to land.
+
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

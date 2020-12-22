@@ -24,7 +24,7 @@ The user will be shown a warning confirmation dialog while switching out of Novi
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.novicemode.NoviceModeListItemWidget
+<dji.ux.beta.core.panel.listitem.novicemode.NoviceModeListItemWidget
      android:id="@+id/novice_mode_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content" />
@@ -37,7 +37,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.novicemode.NoviceModeListItemWidget
+<dji.ux.beta.core.panel.listitem.novicemode.NoviceModeListItemWidget
      android:id="@+id/novice_mode_list_item"
      android:background="@color/uxsdk_white"
      app:uxsdk_list_item_icon_color="@color/black"
@@ -123,23 +123,23 @@ noviceModeListItemWidget.switchTrackIcon = resources.getDrawable(R.drawable.cust
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The NoviceModeListItemWidget provides the following hooks
-1. `NoviceModeListItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : NoviceModeListItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentNoviceModeListItemState(val noviceModeState: NoviceModeState) : NoviceModeListItemState()` - Event when the novice mode state is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class NoviceModeStateUpdated(val noviceModeState: NoviceModeState) : ModelState()` - Event when the novice mode state is updated.
 
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<NoviceModeListItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object ListItemClick : WidgetUIState()` - Event when list item is clicked.
-   * `object SwitchToggle : WidgetUIState()` - Event when the switch is toggled.
-   * `data class DialogDisplayed(val info: Any?)` - Event when a dialog is displayed.
-   * `data class DialogActionConfirm(val info: Any?)` - Event when the positive button on the dialog is clicked.
-   * `data class DialogActionDismiss(val info: Any?)` - Event when a dialog is dismissed.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object SwitchChanged : UIState()` - Event when the switch is toggled.
+   * `data class DialogDisplayed(val info: Any?) : UIState()` - Event when a dialog is displayed.
+   * `data class DialogActionConfirmed(val info: Any?) : UIState()` - Event when the positive button on the dialog is clicked.
+   * `data class DialogActionCanceled(val info: Any?) : UIState()` - Event when the negative button on the dialog is clicked.
+   * `data class DialogDismissed(val info: Any?) : UIState()` - Event when a dialog is dismissed.
 
-The info param is an instance of NoviceModeItemDialogState and can be used as a dialog identifier. Its types are
-   * `NoviceModeEnableSuccess` - Dialog shown when novice mode is enabled successfully.
+The info param is an instance of DialogType and can be used as a dialog identifier. Its types are
+   * `NoviceModeEnabled` - Dialog shown when novice mode is enabled successfully.
    * `NoviceModeDisableConfirmation` - Dialog shown advising user while disabling novice mode.
 
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

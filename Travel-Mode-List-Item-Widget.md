@@ -22,7 +22,7 @@ The users will be presented with instructions in a confirmation dialog when they
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.travelmode.TravelModeListItemWidget
+<dji.ux.beta.core.panel.listitem.travelmode.TravelModeListItemWidget
      android:id="@+id/travel_mode_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
@@ -35,7 +35,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.travelmode.TravelModeListItemWidget
+<dji.ux.beta.core.panel.listitem.travelmode.TravelModeListItemWidget
      android:id="@+id/travel_mode_list_item"
      android:background="@color/uxsdk_gray_58"
      app:uxsdk_list_item_title_text_color="@color/black"
@@ -122,22 +122,24 @@ travelModeListItemWidget.listItemButtonBackground = resources.getDrawable(R.draw
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The TravelModeListItemWidget provides the following hooks
-1. `TravelModeListItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : TravelModeListItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentTravelModeListItemState(val travelModeState: TravelModeState) : TravelModeListItemState()` - Event when the travel mode state is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class TravelModeStateUpdated(val travelModeState: TravelModeState) : ModelState()` - Event when the travel mode state is updated.
 
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<TravelModeListItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object ButtonClick : WidgetUIState()` - Event when the button is tapped for editing.
-   * `data class DialogDisplayed(val info: Any?)` - Event when a dialog is displayed.
-   * `data class DialogActionConfirm(val info: Any?)` - Event when the positive button on the dialog is clicked.
-   * `data class DialogActionDismiss(val info: Any?)` - Event when a dialog is dismissed.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object ButtonClicked : UIState()` - Event when the button is tapped for editing.
+   * `data class DialogDisplayed(val info: Any?) : UIState()` - Event when a dialog is displayed.
+   * `data class DialogActionConfirmed(val info: Any?) : UIState()` - Event when the positive button on the dialog is clicked.
+   * `data class DialogActionCanceled(val info: Any?) : UIState()` - Event when the negative button on the dialog is clicked.
+   * `data class DialogDismissed(val info: Any?) : UIState()` - Event when a dialog is dismissed.
 
 The info param is an instance of TravelModeItemDialogState and can be used as a dialog identifier. Its types are
    * `EnterTravelModeConfirmation` - Dialog shown for advising user about entering travel mode.
+   * `EnterTravelModeSuccess` - Dialog shown when entering travel mode is successfull.
    * `EnterTravelModeError` - Dialog shown when entering travel mode fails.
    * `ExitTravelModeError` - Dialog shown when exiting travel mode fails.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

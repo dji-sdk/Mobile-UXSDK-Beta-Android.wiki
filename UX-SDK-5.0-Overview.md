@@ -3,11 +3,13 @@ The UXSDK widgets follow the [MVVM pattern](https://en.wikipedia.org/wiki/Model%
 ## Table of Contents
 * [Widget](#widget)
 * [Widget Model](#widgetmodel)
+* [Sub Module](#sub-module)
 * [Data Processors](#dataprocessors)
 * [Global Preferences](#global-preferences)
 * [UXKeys](#uxkeys)
 * [Panels](#panels)
 * [Modules](#modules)
+* [Hooks](#hooks)
 
 ## Widget
 
@@ -108,6 +110,62 @@ public class MyWidgetModel extends WidgetModel {
 * `protected void bindDataProcessor(@NonNull UXKey key, @NonNull DataProcessor<?> dataProcessor)` - Bind the given UXKey to the given data processor. This data processor will be invoked with every update to the key.
 * `protected void bindDataProcessor(@NonNull UXKey key, @NonNull DataProcessor<?> dataProcessor, @NonNull Consumer<Object> sideEffectConsumer)` - Bind the given UXKey to the given data processor and attach the given consumer to it. The data processor and side effect consumer will be invoked with every update to the key. The side effect consumer will be called before the data processor is updated.
 * `protected Consumer<Throwable> logErrorConsumer(@NonNull String tag, @NonNull String message)` - Get a throwable error consumer for the given error.
+* `protected void addModule(@NonNull BaseModule baseModule)` - Add the module to this WidgetModel's lifecycle.
+</details>
+
+## Sub Module
+
+A Sub Module is an abstraction of data from the SDK which is compiled into common logic that can be used by multiple WidgetModels.
+
+### Using a Sub Module in your custom WidgetModel
+
+To use a sub module in your custom WidgetModel, just call `addModule(@NonNull BaseModule baseModule)` during initialization in order for the sub module to be included in the WidgetModel's lifecycle. For example, if you would like to include the FlatCameraModule in your custom WidgetModel, you can use the following code:
+
+```java
+public class MyWidgetModel extends WidgetModel {
+
+    private FlatCameraModule flatCameraModule;
+
+    public MyWidgetModel(@NonNull DJISDKModel djiSdkModel,
+                         @NonNull ObservableInMemoryKeyedStore keyedStore) {
+        super(djiSdkModel, keyedStore);
+        flatCameraModule = new FlatCameraModule();
+        addModule(flatCameraModule);
+    }
+}
+```
+
+### Creating a custom Sub Module
+
+To create a custom Sub Module, the class must extend the base BaseModule class. These are the methods that need to be overridden:
+
+* `fun setup(widgetModel: WidgetModel)` - This is where keys should be initialized and bound to data processors by calling `bindDataProcessor(widgetModel: WidgetModel, key: DJIKey, dataProcessor: DataProcessor<*>, sideEffectConsumer: Consumer<Any> = Consumer {})`
+* `fun cleanup()` - If the sub module needs to do any cleanup to avoid memory leaks, it should be done here.
+
+```java
+public class MyModule extends BaseModule {
+
+    public MyModule() {
+        // Initialize data processors here.
+    }
+
+    @Override
+    protected void setup(@NonNull WidgetModel widgetModel) {
+        // Initialize keys and bind them to data processors here.
+    }
+
+    @Override
+    protected void cleanup() {
+        // Handle teardown here if necessary.
+    }
+}
+```
+### APIs
+<details> 
+<summary markdown="span">List of the BaseModule APIs</summary>
+
+* `protected fun bindDataProcessor(widgetModel: WidgetModel, key: DJIKey, dataProcessor: DataProcessor<*>, sideEffectConsumer: Consumer<Any> = Consumer {})` - Bind the given DJIKey to the given data processor and attach the given consumer to it. The data processor and side effect consumer will be invoked with every update to the key. The side effect consumer will be called before the data processor is updated.
+* `protected fun logErrorConsumer(tag: String, message: String): Consumer<Throwable?>?` - Get a throwable error consumer for the given error.
 </details>
 
 ## DataProcessors
@@ -253,3 +311,6 @@ See [[Panel Widget|Panel-Widget]] for more information on the Panel architecture
 
 ### Modules
 UX SDK 5 Beta is split into multiple modules. See [[UX SDK Modules Wiki |UX-SDK-Modules]].
+
+### Hooks
+Hooks is a way to observe widget behavior. See [[UX SDK Hooks Wiki |UX-SDK-Hooks]].

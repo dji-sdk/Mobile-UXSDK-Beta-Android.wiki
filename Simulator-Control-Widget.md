@@ -172,4 +172,4 @@ The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<Simul
    * `data class SimulatorSwitchTap(val isChecked: Boolean) : SimulatorControlWidgetUIUpdate()` - Event when the user taps the toggle to switch between simulator active and inactive state.
    * `data class SimulatorWindChangeTap(@IntRange(from = 0, to = 2) val windDirection: Int, val isPositive: Boolean) : SimulatorControlWidgetUIUpdate()` - Update when simulator wind variation buttons are tapped. Wind direction can be deternmined as `0 - X`, `1 - Y` and `2 - Z`. 
  
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<SimulatorControlWidgetUIUpdate>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`

@@ -99,10 +99,15 @@ visionWidget.setVisionIcon(VisionWidgetModel.VisionSystemStatus.OMNI_CLOSED, R.d
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The vision widget provides the following hooks
-1. `VisionWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : VisionWidgetState()` - Event when product is connected or disconnected.
-  * `data class VisionSystemStatusUpdate(val visionSystemStatus: VisionWidgetModel.VisionSystemStatus) : VisionWidgetState()` - Event when the VisionSystemStatus is updated
-  * `data class UserAvoidanceEnabledUpdate(val isUserAvoidanceEnabled: Boolean) : VisionWidgetState()` - Event when user avoidance is enabled or disabled.
-  * `data class VisibilityUpdate(val isVisible: Boolean) : VisionWidgetState()` - Event when the visibility of the widget changes based on whether the product supports it or not.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class VisionSystemStatusUpdated(val visionSystemState: VisionWidgetModel.VisionSystemState) : ModelState()` - Event when the VisionSystemState is updated
+  * `data class UserAvoidanceEnabledUpdated(val isUserAvoidanceEnabled: Boolean) : ModelState()` - Event when user avoidance is enabled or disabled.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<VisionWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.
+
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+  * `object WidgetClicked : UIState()` - Event when widget is clicked.
+  * `object VisibilityUpdated : UIState()` - Event when visibility is updated based on product change.
+
+The user can subscribe to this using fun getUIStateUpdates(): Flowable<UIState>.

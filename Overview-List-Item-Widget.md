@@ -20,7 +20,7 @@ Following are examples of the widget states:
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.overviewstatus.OverviewListItemWidget
+<dji.ux.beta.core.panel.listitem.overview.OverviewListItemWidget
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
 ```
@@ -32,7 +32,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.overviewstatus.OverviewListItemWidget
+<dji.ux.beta.core.panel.listitem.overview.OverviewListItemWidget
      android:layout_width="match_parent"
      android:layout_height="wrap_content"
      android:background="@color/white"
@@ -72,8 +72,8 @@ overviewListItemWidget.normalValueColor = resources.getColor(R.color.blue)
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The OverviewListItemWidget provides the following hooks
-1. `OverviewListItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : OverviewListItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentOverviewStatus(val overviewState: OverviewState) : OverviewListItemState()` - Event when the status of the drone is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class OverviewStateUpdated(val overviewState: OverviewState) : ModelState()` - Event when the status of the drone is updated.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<OverviewListItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.

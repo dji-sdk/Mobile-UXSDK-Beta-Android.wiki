@@ -1,4 +1,6 @@
-Return-to-Home Altitude List Item Widget is a [[EDIT|List-Item-Edit-Text-Button-Widget#EDIT]] type of widget which will display the current value of the altitude that the drone is restricted to fly at, when the drone is automatically returning home. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint.
+Return-To-Home Altitude List Item Widget is a [[EDIT|List-Item-Edit-Text-Button-Widget#EDIT]] type of widget which will display the current value of the altitude that the drone is restricted to fly at, when the drone is automatically returning home. The widget also provides functionality to modify this value. The user can tap on the value and edit it in the permitted range. The permitted range is shown next to the edit field as a hint.
+
+The widget will show values in feet instead of meters when the unit mode is Imperial. This can be achieved using [[Unit Mode List Item Widget| Unit-Mode-List-Item-Widget]].
 
 Following are examples of the widget states:
 
@@ -36,7 +38,7 @@ The user will be shown toast message if the setting of the value fails.
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.returntohomealtitude.ReturnToHomeAltitudeListItemWidget
+<dji.ux.beta.core.panel.listitem.returntohomealtitude.ReturnToHomeAltitudeListItemWidget
      android:id="@+id/return_to_home_altitude_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content" />
@@ -49,7 +51,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.returntohomealtitude.ReturnToHomeAltitudeListItemWidget
+<dji.ux.beta.core.panel.listitem.returntohomealtitude.ReturnToHomeAltitudeListItemWidget
      android:id="@+id/return_to_home_altitude_list_item"
      android:background="@color/light_gray"
      app:uxsdk_list_item_title_text_color="@color/black"
@@ -134,25 +136,26 @@ returnToHomeAltitudeListItemWidget.dialogTheme = R.style.UXSDKDialogCustomTheme
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The ReturnToHomeAltitudeItemWidget provides the following hooks:
-1. `ReturnToHomeAltitudeItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : ReturnToHomeAltitudeItemState()` - Event when the product is connected or disconnected.
-   * `data class CurrentReturnToHomeAltitudeState(val returnToHomeAltitudeState: ReturnToHomeAltitudeState) : ReturnToHomeAltitudeItemState()` - Event when the return-to-home altitude level state is updated.
-   * `object SetReturnToHomeAltitudeSuccess : ReturnToHomeAltitudeItemState()` - Event when setting the return-to-home altitude value is successful.
-   * `data class SetReturnToHomeAltitudeFailed(val error: UXSDKError) : ReturnToHomeAltitudeItemState()` - Event when setting the return-to-home altitude value fails.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class ReturnToHomeAltitudeStateUpdated(val returnToHomeAltitudeState: ReturnToHomeAltitudeState) : ModelState()` - Event when the return-to-home altitude level state is updated.
+   * `object SetReturnToHomeAltitudeSucceeded : ModelState()` - Event when setting the return-to-home altitude value is successful.
+   * `data class SetReturnToHomeAltitudeFailed(val error: UXSDKError) : ModelState()` - Event when setting the return-to-home altitude value fails.
 
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ReturnToHomeAltitudeItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object EditBeginsUpdate : WidgetUIState()` - Event when the edit text is tapped for editing.
-   * `object EditEndsUpdate : WidgetUIState()` - Event when the user completes inputting the value and hits done.
-   * `data class DialogDisplayed(val info: Any?)` - Event when a dialog is displayed.
-   * `data class DialogActionConfirm(val info: Any?)` - Event when the positive button on the dialog is clicked.
-   * `data class DialogActionDismiss(val info: Any?)` - Event when a dialog is dismissed.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object EditStarted : UIState()` - Event when the edit text is tapped for editing.
+   * `object EditFinished : UIState()` - Event when the user completes inputting the value and hits done.
+   * `data class DialogDisplayed(val info: Any?) : UIState()` - Event when a dialog is displayed.
+   * `data class DialogActionConfirmed(val info: Any?) : UIState()` - Event when the positive button on the dialog is clicked.
+   * `data class DialogActionCanceled(val info: Any?) : UIState()` - Event when the negative button on the dialog is clicked.
+   * `data class DialogDismissed(val info: Any?) : UIState()` - Event when a dialog is dismissed.
 
-The info param is an instance of ReturnToHomeItemDialogState and can be used as a dialog identifier. Its types are:
-   * `MaxAltitudeExceededDialog` - Error dialog shown when user tries to set return-to-home altitude higher than max altitude.
-   * `ReturnHomeAltitudeChangeDialog` - Success dialog shown when the return-to-home altitude is set successfully.
+The info param is an instance of DialogType and can be used as a dialog identifier. Its types are:
+   * `MaxAltitudeExceeded` - Error dialog shown when user tries to set return-to-home altitude higher than max altitude.
+   * `ReturnHomeAltitudeChangeConfirmation` - Success dialog shown when the return-to-home altitude is set successfully.
  
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

@@ -20,7 +20,7 @@ Following are examples of the widget states:
 
 ## Usage
 ```xml
-<dji.ux.beta.core.listitemwidget.flightmode.FlightModeListItemWidget
+<dji.ux.beta.core.panel.listitem.flightmode.FlightModeListItemWidget
      android:id="@+id/flight_mode_list_item"
      android:layout_width="match_parent"
      android:layout_height="wrap_content"/>
@@ -33,7 +33,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.core.listitemwidget.flightmode.FlightModeListItemWidget
+<dji.ux.beta.core.panel.listitem.flightmode.FlightModeListItemWidget
    android:id="@+id/flight_mode_list_item"
    android:layout_width="match_parent"
    android:background="@color/uxsdk_gray_58"
@@ -69,8 +69,8 @@ flightModeListItemWidget.disconnectedValueColor = resources.getColor(R.color.uxs
 ### Hooks
 The widget provides hooks for the users to add functionality based on the state changes in the widget. 
 The FlightModeListItemStateWidget provides the following hooks
-1. `FlightModeListItemState` - Provides hooks in events received by the widget from the widget model.
-   * `data class ProductConnected(val isConnected: Boolean) : FlightModeListItemState()` - Event when the product is connected or disconnected.
-   * `data class FlightModeTextUpdated(val flightModeText: String) : FlightModeListItemState()` - Event when the flight mode is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class FlightModeUpdated(val flightModeText: String) : ModelState()` - Event when the flight mode is updated.
 
-The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<FlightModeListItemState>`
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.

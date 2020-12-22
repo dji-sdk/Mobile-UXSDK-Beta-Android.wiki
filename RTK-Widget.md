@@ -27,7 +27,7 @@ When RTK is disabled the RTKSatelliteStatusWidget will be hidden and an informat
 
 ## Usage
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKWidget
+<dji.ux.beta.accessory.widget.rtk.RTKWidget
     android:id="@+id/widget_rtk"
     android:layout_width="500dp"
     android:layout_height="350dp" />
@@ -39,7 +39,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKWidget
+<dji.ux.beta.accessory.widget.rtk.RTKWidget
     android:id="@+id/widget_rtk"
     android:layout_width="500dp"
     android:layout_height="350dp"
@@ -107,17 +107,17 @@ rtkWidget.setBackgroundColor(resources.getColor(R.color.white))
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK widget provides the following hooks
-1. `RTKWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : RTKWidgetState()` - Event when product is connected or disconnected.
-  * `data class RTKEnabledUpdate(val isRTKEnabled: Boolean) : RTKWidgetState()` - Event when the RTK enabled state is updated.
-  * `data class VisibilityUpdate(val isVisible: Boolean) : RTKWidgetState()` - Event when the visibility of the widget is updated due to a state change in the coupled widget.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class RTKEnabledUpdated(val isRTKEnabled: Boolean) : ModelState()` - Event when the RTK enabled state is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<RTKWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`
 
-2. `RTKWidgetUIState` - Provides hooks in events related to user interaction with the widget. 
-  * `object DialogOKTap : RTKWidgetUIState()` - Event when the OK button is tapped.
+2. `UIState` - Provides hooks in events related to user interaction with the widget. 
+  * `object DialogActionDismissed : UIState()` - Event when the OK button is tapped.
+  * `data class VisibilityUpdated(val isVisible: Boolean) : UIState()` - Event when visibility state is tapped.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<RTKWidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`
 
 # RTK Enabled Widget
 
@@ -127,7 +127,7 @@ This widget contains a switch to enable or disable RTK as well as a message to t
 
 ## Usage
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKEnabledWidget
+<dji.ux.beta.accessory.widget.rtk.RTKEnabledWidget
     android:id="@+id/widget_rtk_enabled"
     android:layout_width="match_parent"
     android:layout_height="wrap_content" />
@@ -139,7 +139,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKEnabledWidget
+<dji.ux.beta.accessory.widget.rtk.RTKEnabledWidget
     android:id="@+id/widget_rtk"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -203,16 +203,16 @@ rtkEnabledWidget.rtkEnabledSwitchTrackIcon = resources.getDrawable(R.drawable.cu
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK Enabled widget provides the following hooks
-1. `RTKEnabledWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : RTKEnabledWidgetState()` - Event when product is connected or disconnected.
-  * `data class RTKEnabledUpdate(val isRTKEnabled: Boolean) : RTKEnabledWidgetState()` - Event when the RTK enabled state is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class RTKEnabledUpdated(val isRTKEnabled: Boolean) : ModelState()` - Event when the RTK enabled state is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<RTKEnabledWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`
 
-2. `RTKEnabledWidgetUIState` - Provides hooks in events related to user interaction with the widget. 
-  * `data class RTKEnabledSwitchCheckChanged(val isChecked: Boolean) : RTKEnabledWidgetUIState()` - Event when the switch is toggled.
+2. `UIState` - Provides hooks in events related to user interaction with the widget. 
+  * `data class SwitchChanged(val isChecked: Boolean) : UIState()` - Event when the switch is toggled.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<RTKEnabledWidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`
 
 # RTK Satellite Status Widget
 
@@ -231,7 +231,7 @@ The RTK Satellite Status Widget displays the connection status of the RTK Refere
 
 ## Usage
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKSatelliteStatusWidget
+<dji.ux.beta.accessory.widget.rtk.RTKSatelliteStatusWidget
     android:id="@+id/widget_rtk"
     android:layout_width="match_parent"
     android:layout_height="wrap_content" />
@@ -242,7 +242,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.hardwareaccessory.widget.rtk.RTKSatelliteStatusWidget
+<dji.ux.beta.accessory.widget.rtk.RTKSatelliteStatusWidget
     android:id="@+id/widget_rtk"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -356,14 +356,14 @@ rtkSatelliteStatusWidget.tableBackground = resources.getDrawable(R.drawable.cust
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The RTK Satellite Status widget provides the following hooks
-1. `RTKSatelliteStatusWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : RTKSatelliteStatusWidgetState()` - Event when product is connected or disconnected.
-  * `data class RTKConnectedUpdate(val isConnected: Boolean) : RTKSatelliteStatusWidgetState()` - Event when the RTK connected state is updated.
-  * `data class RTKStateUpdate(val rtkState: RTKState) : RTKSatelliteStatusWidgetState()` - Event when the RTK state is updated.
-  * `data class ModelUpdate(val model: Model) : RTKSatelliteStatusWidgetState()` - Event when the product model is updated.
-  * `data class RTKSignalUpdate(val source: RTKSignal) : RTKSatelliteStatusWidgetState()` - Event when the RTK signal is updated.
-  * `data class StandardDeviationUpdate(val standardDeviation: StandardDeviation) : RTKSatelliteStatusWidgetState()` - Event when the standard deviation is updated.
-  * `data class RTKBaseStationStatusUpdate(val status: RTKBaseStationStatus) : RTKSatelliteStatusWidgetState()` - Event when the RTK base station status is updated.
-  * `data class RTKNetworkServiceStatusUpdate(val status: RTKNetworkServiceStatus) : RTKSatelliteStatusWidgetState()` - Event when the network service status is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class RTKConnectionUpdated(val isConnected: Boolean) : ModelState()` - Event when the RTK connected state is updated.
+  * `data class RTKStateUpdate(val rtkState: RTKState) : ModelState()` - Event when the RTK state is updated.
+  * `data class ModelUpdated(val model: Model) : ModelState()` - Event when the product model is updated.
+  * `data class RTKSignalUpdated(val source: RTKSignal) : ModelState()` - Event when the RTK signal is updated.
+  * `data class StandardDeviationUpdated(val standardDeviation: StandardDeviation) : ModelState()` - Event when the standard deviation is updated.
+  * `data class RTKBaseStationStateUpdated(val status: RTKBaseStationState) : ModelState()` - Event when the RTK base station status is updated.
+  * `data class RTKNetworkServiceStateUpdated(val status: RTKNetworkServiceState) : ModelState()` - Event when the network service status is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<RTKSatelliteStatusWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`

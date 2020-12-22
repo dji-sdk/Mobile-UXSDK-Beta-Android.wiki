@@ -1,131 +1,93 @@
-The VPS widget shows the status of the vision positioning system as well as the height of the aircraft as 
-received from the vision positioning system if available. This uses the unit set in the global preferences
-and the UNIT_TYPE UXKey and defaults to meters.
+The VPS Widget is a TEXT_IMAGE_RIGHT type of [[Base Telemetry Widget | Base-Telemetry-Widget]]. It shows the status of the vision positioning system as well as the height of the aircraft as received from the vision positioning system if available.
 
 The icon shows if the vision positioning system is enabled or disabled and the value text shows the height if available.
 
-[[/images/widgets/vps/vps.gif|VPSWidget|width=372px|height=80px]]
+|State|Image|
+|---|---|
+|**Disconnected or Disabled**| <kbd>[[/images/widgets/vps/disconnected.png\|VPSWidget\|height=70px]]</kbd>|
+|**Metric Unit System**| <kbd>[[/images/widgets/vps/metric.gif\|VPSWidget\|width=150px]]</kbd>|
+|**Imperial Unit System**| <kbd>[[/images/widgets/vps/imperial.gif\|VPSWidget\|width=150px]]</kbd>|
+
 
 ## Usage
 ```xml
 <dji.ux.beta.core.widget.vps.VPSWidget
-    android:id="@+id/widget_vps"
-    android:layout_width="284dp"
-    android:layout_height="64dp"/>
+     android:layout_width="wrap_content"
+     android:layout_height="150dp" />
 ```
-The ideal dimension ratio for this widget is `81:16`.
+
 
 ## Customizations
-The UI elements can be customized to match the style of the user's application.
+The UI elements can be customized to match the style of the user's application. The widget supports all the [[Text Customizations | Base-Telemetry-Widget#Text-Customizations]] and [[Icon Customizations | Base-Telemetry-Widget#Icon-Customizations]] provided in the Base Telemetry Widget.
 
 ### XML Example
 ```xml
 <dji.ux.beta.core.widget.vps.VPSWidget
-    android:id="@+id/widget_vps"
-    android:layout_width="284dp"
-    android:layout_height="64dp"
-    android:background="@color/blue"
-    app:uxsdk_vpsTitleTextAppearance="@style/CustomTheme"
-    app:uxsdk_vpsTitleBackgroundDrawable="@drawable/custom_drawable"
-    app:uxsdk_vpsTitleTextColor="@color/black"
-    app:uxsdk_vpsTitleTextSize="40sp"
-    app:uxsdk_vpsValueTextAppearance="@style/CustomTheme"
-    app:uxsdk_vpsValueBackgroundDrawable="@drawable/custom_drawable"
-    app:uxsdk_vpsValueTextSize="40sp"
-    app:uxsdk_vpsUnitTextAppearance="@style/CustomTheme"
-    app:uxsdk_vpsUnitBackgroundDrawable="@drawable/custom_drawable"
-    app:uxsdk_vpsUnitTextColor="@color/black"
-    app:uxsdk_vpsUnitTextSize="40sp"
-    app:uxsdk_vpsValueEnabledTextColor="@color/green"
-    app:uxsdk_vpsValueDisabledTextColor="@color/orange"
-    app:uxsdk_vpsDisabledIcon="@drawable/ic_custom_vps_disabled"
-    app:uxsdk_vpsEnabledIcon="@drawable/ic_custom_vps_enabled"/>
+     android:layout_width="wrap_content"
+     android:layout_height="150dp"
+     android:background="@color/white"
+     app:uxsdk_vpsEnabledIcon="@drawable/ic_vision_sensor_active"
+     app:uxsdk_vpsDisabledIcon="@drawable/ic_vision_sensor_inactive"
+     app:uxsdk_label_text_color="@color/black"
+     app:uxsdk_value_text_color="@color/blue"
+     app:uxsdk_normal_text_color="@color/blue"
+     app:uxsdk_unit_text_color="@color/blue"/>
 ```
-[[/images/widgets/vps/customizedVPS.gif|VPSWidget|width=372px|height=80px]]
 
-### Attributes
+|State|Image|
+|---|---|
+|**Disconnected or Disabled**| <kbd>[[/images/widgets/vps/disconnected_custom.png\|VPSWidget\|height=70px]]</kbd>|
+|**Metric Unit System**| <kbd>[[/images/widgets/vps/metric_custom.gif\|VPSWidget\|width=150px]]</kbd>|
+|**Imperial Unit System**| <kbd>[[/images/widgets/vps/imperial_custom.gif\|VPSWidget\|width=150px]]</kbd>|
+
+
+#### Attributes
 <details> 
 <summary markdown="span">List of the customizable XML attributes</summary>
 
-* `uxsdk_vpsTitleTextAppearance` - The text appearance of the vision positioning system status title text view.
-* `uxsdk_vpsTitleTextSize` - The text size of the vision positioning system status title text view.
-* `uxsdk_vpsTitleTextColor` - The text color of the vision positioning system status title text view.
-* `uxsdk_vpsTitleBackgroundDrawable` - The drawable for the background of the vision positioning system status title text view.
-* `uxsdk_vpsValueTextAppearance` - The text appearance of the vision positioning system status value text view.
-* `uxsdk_vpsValueTextSize` - The text size of the vision positioning system status value text view.
-* `uxsdk_vpsValueEnabledTextColor` - The text color of the vision positioning system enabled value text view.
-* `uxsdk_vpsValueDisabledTextColor` - The text color of the vision positioning system disabled value text view.
-* `uxsdk_vpsValueBackgroundDrawable` - The drawable for the background of the vision positioning system status value text view.
-* `uxsdk_vpsUnitTextAppearance` - The text appearance of the vision positioning system status unit text view.
-* `uxsdk_vpsUnitTextSize` - The text size of the vision positioning system status unit text view.
-* `uxsdk_vpsUnitTextColor` - The text color of the vision positioning system status unit text view.
-* `uxsdk_vpsUnitBackgroundDrawable` - The drawable for the background of the vision positioning system status unit text view.
-* `uxsdk_vpsEnabledIcon` - The drawable for the vision positioning system enabled icon.
-* `uxsdk_vpsDisabledIcon` - The drawable for the vision positioning system disabled icon.
+* `uxsdk_vpsEnabledIcon` - The icon for vision sensors enabled state.
+* `uxsdk_vpsDisabledIcon` - The icon for vision sensors disabled state.
+
 </details>
+
+### Kotlin Example
+```kotlin
+val vpsWidget: VPSWidget = findViewById(R.id.widget_vps)
+vpsWidget.setBackgroundColor(resources.getColor(R.color.white))
+vpsWidget.labelTextColor = resources.getColor(R.color.black)
+vpsWidget.valueTextColor = resources.getColor(R.color.blue)
+vpsWidget.unitTextColor = resources.getColor(R.color.blue)
+vpsWidget.setVPSEnabledIcon(resources.getDrawable(R.drawable.ic_vision_sensor_active))
+vpsWidget.setVPSDisabledIcon(resources.getDrawable(R.drawable.ic_vision_sensor_inactive))
+```
 
 ### Java Example
 ```java
 VPSWidget vpsWidget = findViewById(R.id.widget_vps);
-vpsWidget.setVPSTitleTextAppearance(R.style.CustomTheme);
-vpsWidget.setVPSTitleTextColor(getResources().getColor(R.color.black));
-vpsWidget.setVPSTitleTextSize(40f);
-vpsWidget.setVPSTitleTextBackground(customBackgroundDrawable);
-vpsWidget.setVPSValueTextAppearance(R.style.CustomTheme);
-vpsWidget.setVPSValueEnabledTextColor(getResources().getColor(R.color.black));
-vpsWidget.setVPSValueDisabledTextColor(getResources().getColor(R.color.orange));
-vpsWidget.setVPSValueTextSize(40f);
-vpsWidget.setVPSValueTextBackground(customBackgroundDrawable);
-vpsWidget.setVPSUnitTextAppearance(R.style.CustomTheme);
-vpsWidget.setVPSUnitTextColor(getResources().getColor(R.color.black));
-vpsWidget.setVPSUnitTextSize(40f);
-vpsWidget.setVPSUnitTextBackground(customBackgroundDrawable);
-vpsWidget.setVPSEnabledIcon(R.drawable.ic_vps_enabled);
-vpsWidget.setVPSDisabledIcon(customVPSDisabledIcon);
+vpsWidget.setBackgroundColor(getResources().getColor(R.color.white));
+vpsWidget.setLabelTextColor(getResources().getColor(R.color.black));
+vpsWidget.setValueTextColor(getResources().getColor(R.color.blue));
+vpsWidget.setUnitTextColor(getResources().getColor(R.color.blue));
+vpsWidget.setVPSEnabledIcon(getResources().getDrawable(R.drawable.ic_vision_sensor_active));
+vpsWidget.setVPSDisabledIcon(getResources().getDrawable(R.drawable.ic_vision_sensor_inactive));
 ```
 
 ### APIs
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `public void setVPSTitleTextAppearance(@StyleRes int textAppearance)` - Set text appearance of the vision positioning system status title text view.
-* `public void setVPSTitleTextColor(@NonNull ColorStateList colorStateList)` - Set text color state list for the vision positioning system status title text view.
-* `public void setVPSTitleTextColor(@ColorInt int color)` - Set the text color for the vision positioning system status title text view.
-* `public ColorStateList getVPSTitleTextColors()` - Get current text color state list of the vision positioning system status title text view.
-* `public int getVPSTitleTextColor()` - Get current text color of the vision positioning system status title text view.
-* `public void setVPSTitleTextSize(@Dimension float textSize)` - Set the text size of the vision positioning system status title text view.
-* `public float getVPSTitleTextSize()` - Get current text size of the vision positioning system status title text view.
-* `public void setVPSTitleTextBackground(@Nullable Drawable drawable)` - Set the background for the vision positioning system status title text view.
-* `public void setVPSTitleTextBackground(@DrawableRes int resourceId)` - Set the resource ID for the background of the vision positioning system status title text view.
-* `public Drawable getVPSTitleTextBackground()` - Get current background of the vision positioning system status title text view.
-* `public void setVPSEnabledIcon(@DrawableRes int resourceId)` - Set the resource ID for the vision positioning system enabled icon.
-* `public void setVPSEnabledIcon(@Nullable Drawable icon)` - Set the drawable resource for the vision positioning system enabled icon.
-* `public void setVPSDisabledIcon(@DrawableRes int resourceId)` - Set the resource ID for the vision positioning system disabled icon.
-* `public void setVPSDisabledIcon(@Nullable Drawable icon)` - Set the drawable resource for the vision positioning system disabled icon.
-* `public Drawable getVPSEnabledIcon()` - Get the drawable resource for the vision positioning system enabled icon.
-* `public Drawable getVPSDisabledIcon()` - Get the drawable resource for the vision positioning system disabled icon.
-* `public void setVPSIconBackground(@DrawableRes int resourceId)` - Set the resource ID for the vision positioning system icon's background.
-* `public void setVPSIconBackground(@Nullable Drawable background)` - Set the drawable resource for the vision positioning system icon's background.
-* `public Drawable getVPSIconBackground()` - Get the background drawable resource for the vision positioning system icon.
-* `public void setVPSValueTextAppearance(@StyleRes int textAppearance)` - Set text appearance of the vision positioning system status value text view.
-* `public void setVPSValueEnabledTextColor(@ColorInt int color)` - Set the text color for the vision positioning system status enabled value text view.
-* `public int getVPSValueEnabledTextColor()` - Get current text color of the vision positioning system status enabled value text view.
-* `public void setVPSValueDisabledTextColor(@ColorInt int color)` - Set the text color for the vision positioning system status disabled value text view.
-* `public int getVPSValueDisabledTextColor()` - Get current text color of the vision positioning system status disabled value text view.
-* `public void setVPSValueTextSize(@Dimension float textSize)` - Set the text size of the vision positioning system status value text view.
-* `public float getVPSValueTextSize()` - Get current text size of the vision positioning system status value text view.
-* `public void setVPSValueTextBackground(@Nullable Drawable drawable)` - Set the background for the vision positioning system status value text view.
-* `public void setVPSValueTextBackground(@DrawableRes int resourceId)` - Set the resource ID for the background of the vision positioning system status value text view.
-* `public Drawable getVPSValueTextBackground()` - Get current background of the vision positioning system status value text view.
-* `public void setVPSUnitTextAppearance(@StyleRes int textAppearance)` - Set text appearance of the vision positioning system status unit text view.
-* `public void setVPSUnitTextColor(@NonNull ColorStateList colorStateList)` - Set text color state list for the vision positioning system status  unit text view.
-* `public void setVPSUnitTextColor(@ColorInt int color)` - Set the text color for the vision positioning system status unit text view.
-* `public ColorStateList getVPSUnitTextColors()` - Get current text color state list of the vision positioning system status unit text view.
-* `public int getVPSUnitTextColor()` - Get current text color of the vision positioning system status unit text view.
-* `public void setVPSUnitTextSize(@Dimension float textSize)` - Set the text size of the vision positioning system status unit text view.
-* `public float getVPSUnitTextSize()` - Get current text size of the vision positioning system status unit text view.
-* `public void setVPSUnitTextBackground(@Nullable Drawable drawable)` - Set the background for the vision positioning system status unit text view.
-* `public void setVPSUnitTextBackground(@DrawableRes int resourceId)` - Set the resource ID for the background of the vision positioning system status unit text view.
-* `public Drawable getVPSUnitTextBackground()` - Get current background of the vision positioning system status unit text view.
+* `vpsEnabledIcon` - The icon for vision sensors enabled state.
+* `fun setVPSEnabledIcon(@DrawableRes resourceId: Int)` - The drawable resource for vision sensors enabled icon.
+* `vpsDisabledIcon` - The icon for vision sensors disabled state.
+* `fun setVPSDisabledIcon(@DrawableRes resourceId: Int)` - The drawable resource for vision sensors disabled icon.
 
 </details>
+
+### Hooks
+The widget provides hooks for the users to add functionality based on the state changes in the widget. 
+The VPSWidget provides the following hooks
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when the product is connected or disconnected.
+   * `data class VPSStateUpdated(val vpsState: VPSState) : ModelState()` - Event when the vision sensors or height is updated.
+
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.

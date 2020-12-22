@@ -1,9 +1,9 @@
 A button that performs actions related to returning home. There are two possible states for the widget: ready to return home, and returning home in progress. Clicking the button when the aircraft is ready to return home will open a dialog to confirm returning to home.
 
-### **Take Off Widget states**
+### **Return Home Widget states**
 |Image|State|Description|Dialog&nbsp;shown&nbsp;when&nbsp;tapped|
 |---|---|---|---|
-|[[/images/widgets/returnhome/return_home_widget_return_home.png\|Return Home Icon\|width=60px]]|Ready to Return Home| The aircraft is flying. Tapping will show a dialog to confirm takeoff |[[/images/widgets/returnhome/return_home_dialog.png\|Return Home Dialog\|width=200px]]|
+|[[/images/widgets/returnhome/return_home_widget_return_home.png\|Return Home Icon\|width=60px]]|Ready to Return Home| The aircraft is flying. Tapping will show a dialog to confirm return home |[[/images/widgets/returnhome/return_home_dialog.png\|Return Home Dialog\|width=200px]]|
 |[[/images/widgets/returnhome/return_home_widget_cancel.png\|Cancel Return Home Icon\|width=60px]]|Returning Home| The aircraft is returning home |N/A|
 |[[/images/widgets/returnhome/return_home_widget_cancel_disabled.png\|Cancel Return Home Disabled Icon\|width=60px]]|Forced Returning Home In Progress| The aircraft is returning home and it cannot be canceled |N/A|
 |Hidden|Disconnected| The aircraft is disconnected |N/A|
@@ -11,11 +11,11 @@ A button that performs actions related to returning home. There are two possible
 
 When the slider is dragged to the right edge of the dialog, the aircraft starts returning home and the dialog is dismissed. If the cancel button is pressed, no action is done and the dialog is dismissed.
 
-[[/images/widgets/returnhome/return_home_dialog.gif\|Take Off Dialog\|width=200px]]
+[[/images/widgets/returnhome/return_home_dialog.gif\|Return Home Dialog\|width=200px]]
 
 ## Usage
 ```xml
-<dji.ux.beta.intelligentflight.widget.returnhome.ReturnHomeWidget
+<dji.ux.beta.flight.widget.returnhome.ReturnHomeWidget
     android:id="@+id/widget_return_home"
     android:layout_width="40dp"
     android:layout_height="40dp" />
@@ -27,7 +27,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### XML Example
 ```xml
-<dji.ux.beta.intelligentflight.widget.returnhome.ReturnHomeWidget
+<dji.ux.beta.flight.widget.returnhome.ReturnHomeWidget
         android:id="@+id/widget_return_home"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -85,7 +85,7 @@ The UI elements can be customized to match the style of the user's application. 
 
 ### Java Example
 ```java
-ReturnHomeWidget returnHomeWidget = findViewById(R.id.widget_take_off);
+ReturnHomeWidget returnHomeWidget = findViewById(R.id.widget_return_home);
 returnHomeWidget.setReturnHomeActionIcon(R.drawable.ic_home_white_24dp);
 returnHomeWidget.setCancelReturnHomeActionIcon(R.drawable.custom_cancel_return_home_selector);
 returnHomeWidget.setReturnHomeDialogIcon(R.drawable.ic_home_black_24dp);
@@ -104,7 +104,7 @@ returnHomeWidget.setDialogTheme(R.style.ReturnHomeDialogTheme);
 
 ### Kotlin Example
 ```kotlin
-val returnHomeWidget = findViewById<ReturnHomeWidget>(R.id.widget_take_off)
+val returnHomeWidget = findViewById<ReturnHomeWidget>(R.id.widget_return_home)
 returnHomeWidget.setReturnHomeActionIcon(R.drawable.ic_home_white_24dp)
 returnHomeWidget.setCancelReturnHomeActionIcon(R.drawable.custom_cancel_return_home_selector)
 returnHomeWidget.setReturnHomeDialogIcon(R.drawable.ic_home_black_24dp)
@@ -150,7 +150,7 @@ The checkbox and button colors of the warning dialog can be customized using a c
 * `var dialogTheme: Int` - The theme of the dialog
 * `var returnHomeActionIcon: Drawable?` - The icon shown when the state of the widget is Ready to Return Home
 * `var cancelReturnHomeActionIcon: Drawable?` - The icon shown when the state of the widget is Returning Home
-* `var returnHomeDialogIcon: Drawable?` - The icon shown in the take off dialog
+* `var returnHomeDialogIcon: Drawable?` - The icon shown in the return home dialog
 * `var dialogTitleTextSize: Float` - The text size of the title for the dialog shown by this widget
 * `var dialogTitleTextColor: Int` - The text color of the title for the dialog shown by this widget
 * `var dialogTitleBackground: Drawable?` - The background of the title for the dialog shown by this widget
@@ -180,12 +180,17 @@ The checkbox and button colors of the warning dialog can be customized using a c
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The Return Home widget provides the following hooks
-1. `ReturnHomeWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : ReturnHomeWidgetState()` - Event when product is connected or disconnected.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class ReturnHomeStateUpdated(val state: ReturnHomeState) : ModelState()` - Return Home State updated.
+  * `object ReturnHomeStartSucceeded : ModelState()` - Event when return to home started successfully.
+  * data class ReturnHomeStartFailed(val error: UXSDKError) : ModelState()` - Event when return to home start failed.
+  * `object ReturnHomeCancelSucceeded : ModelState()` - Event when return to home cancel succeeded.
+  * `data class ReturnHomeCancelFailed(val error: UXSDKError) : ModelState()` - Event when cancel return to home action faliled.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ReturnHomeWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `WidgetUIState` - Provides hooks in events related to user interaction with the widget.
-   * `object WidgetClick : WidgetUIState()` - Event when widget is clicked.
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+  * `object WidgetClicked : UIState()` - Event when widget is clicked.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<WidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.

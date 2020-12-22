@@ -155,18 +155,17 @@ The checkbox and button colors of the warning dialog can be customized using a c
 
 ### Hooks
 The widget provides hooks for users to add functionality based on state changes in the widget. The AirSense widget provides the following hooks
-1. `AirSenseWidgetState` - Provides hooks in events received by the widget from the widget model.
-  * `data class ProductConnected(val isConnected: Boolean) : AirSenseWidgetState()` - Event when product is connected or disconnected.
-  * `data class AirSenseConnected(val isConnected: Boolean) : AirSenseWidgetState()` - Event when the AirSense system is connected.
-  * `data class AirSenseWarningLevelUpdate(val airSenseWarningLevel: AirSenseWarningLevel) : AirSenseWidgetState()` - Event when the AirSense warning level is updated.
-  * `data class AirSenseStatusUpdate(val airSenseStatus: AirSenseWidgetModel.AirSenseStatus) : AirSenseWidgetState()` - Event when the AirSense status is updated.
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+  * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+  * `data class AirSenseWarningLevelUpdated(val airSenseWarningLevel: AirSenseWarningLevel) : ModelState()` - Event when the AirSense warning level is updated.
+  * `data class AirSenseStateUpdated(val airSenseState: AirSenseWidgetModel.AirSenseState) : ModelState()` - Event when the AirSense status is updated.
 
-The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<AirSenseWidgetState>`
+The user can subscribe to this using `fun getWidgetStateUpdate(): Flowable<ModelState>`.
 
-2. `AirSenseWidgetUIState` - Provides hooks in events related to user interaction with the widget. 
-  * `object WarningDialogDismiss : AirSenseWidgetUIState()` - Event when the warning dialog is dismissed.
-  * `object TermsLinkTap : AirSenseWidgetUIState()` - Event when the link to the terms and conditions dialog is tapped.
-  * `object TermsDialogDismiss : AirSenseWidgetUIState()` - Event when the terms and conditions dialog is dismissed.
-  * `data class DontShowAgainCheckBoxTap(val isChecked: Boolean) : AirSenseWidgetUIState()` - Event when the "Don't show again" checkbox is tapped.
+2. `UIState` - Provides hooks in events related to user interaction with the widget. 
+  * `object WarningDialogDismissed : UIState()` - Event when the warning dialog is dismissed.
+  * `object TermsLinkClicked : UIState()` - Event when the link to the terms and conditions dialog is tapped.
+  * `object TermsDialogDismissed : UIState()` - Event when the terms and conditions dialog is dismissed.
+  * `data class NeverShowAgainCheckChanged(val isChecked: Boolean) : UIState()` - Event when the "Don't show again" checkbox is tapped.
 
-The user can subscribe to this using `fun getUIStateUpdates(): Flowable<AirSenseWidgetUIState>`
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`
