@@ -1,4 +1,4 @@
-The Telemetry Panel Widget is a subclass of [[Free Form Panel Widget|Free-Form-Panel-Widget]] that aggregates important physical state information about the aircraft. It includes the following widgets:
+The Telemetry Panel Widget is a subclass of [[Freeform Panel Widget|Freeform-Panel-Widget]] that aggregates important physical state information about the aircraft. It includes the following widgets:
 
 * [AGLAltitudeWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/AGL-Altitude-Widget)
 * [AMSLAltitudeWidget](https://github.com/dji-sdk/Mobile-UXSDK-Beta-Android/wiki/AMSL-Altitude-Widget)
@@ -23,7 +23,7 @@ The Telemetry Panel Widget is a subclass of [[Free Form Panel Widget|Free-Form-P
 
 ## Customizations
 This widget can be customized to match the style of the user's application by using the customizable methods
-on all the individual widgets. It supports all the customizations supported by [[Free Form Panel Widget|Free-Form-Panel-Widget]]. It can also be customized to exclude any of the individual widgets as required. These customizations can be done using attributes in XML or programmatically using the APIs. Each individual widget can also be accessed using the paneIDs for each widget.
+on all the individual widgets. It supports all the customizations supported by [[Freeform Panel Widget|Freeform-Panel-Widget]]. It can also be customized to exclude any of the individual widgets as required. These customizations can be done using attributes in XML or programmatically using the APIs. Each individual widget can also be accessed using the paneIDs for each widget.
 
 ### XML Examples
 ```xml
@@ -47,7 +47,7 @@ on all the individual widgets. It supports all the customizations supported by [
      app:uxsdk_telemetry_widget_theme="@style/UXSDKTelemetryThemeExample"
      app:layout_constraintHeight_percent="0.25" />
 ```
-While adding the Telemetry Panel Widget, a style can be added to customize the widgets in the panel. The style supports all the attributes supported by the telemetry widgets. Example of the style that can be used to customise all the children of the Telemetry Panel.
+While adding the Telemetry Panel Widget, a style can be added to customize the widgets in the panel. The style supports all the attributes supported by the telemetry widgets. Example of the style that can be used to customize all the children of the Telemetry Panel.
 
 ```xml
 <style name="UXSDKTelemetryThemeExample">
