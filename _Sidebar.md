@@ -87,16 +87,16 @@
 <details> 
 <summary markdown="span"> Camera Core Module </summary>
 
-  * [[Auto Exposure Lock|Auto-Exposure-Lock-Widget]]
   * [[Camera Controls|Camera-controls-widget]]
-      * [[Camera Capture|Camera-capture-widget]]
-        * [[Shoot Photo|Shoot-photo-widget]]
-        * [[Record Video|Record-video-widget]]
-      * [[Camera Settings Menu Indicator|Camera-Settings-Menu-Indicator-Widget]]
-      * [[Exposure Mode Settings Indicator|Exposure-Settings-Indicator-Widget]]
-      * [[Photo Video Switch|Photo-Video-Switch-Widget]]
-  * [[Focus Exposure Switch|Focus-Exposure-Switch-Widget]]
-  * [[Focus Mode|Focus-Mode-Widget]]
+    * [[Camera Capture|Camera-capture-widget]]
+      * [[Shoot Photo|Shoot-photo-widget]]
+      * [[Record Video|Record-video-widget]]
+    * [[Camera Settings Indicator|Camera-Settings-Indicator-Widget]]
+    * [[Photo Video Switch|Photo-Video-Switch-Widget]] 
+  * [[Focus Exposure Bar|Focus-Exposure-Bar-Panel-Widget]]
+    * [[Auto Exposure Lock|Auto-Exposure-Lock-Widget]]
+    * [[Focus Exposure Switch|Focus-Exposure-Switch-Widget]]
+    * [[Focus Mode|Focus-Mode-Widget]] 
   * [[FPV Interaction|FPV-Interaction-Widget]]
   
 </details>
@@ -106,6 +106,7 @@
 
   * Camera Config
     * [[Aperture|Camera-Config-Aperture-Widget]]
+    * [[Color|Camera-Config-Color-Widget]]
     * [[Exposure Value|Camera-Config-Exposure-Value-Widget]]
     * [[Shutter|Camera-Config-Shutter-Speed-Widget]]
     * [[White Balance|Camera-Config-White-Balance-Widget]]

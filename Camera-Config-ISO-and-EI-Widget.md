@@ -1,3 +1,5 @@
+**(Updated widget in develop branch)**
+
 Camera Config Shutter Speed Widget shows the camera's current ISO or exposure index(EI) setting.
 EI value is displayed in place of ISO only when EI mode is supported by the camera and is enabled.
 

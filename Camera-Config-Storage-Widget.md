@@ -1,3 +1,5 @@
+**(Updated widget in develop branch)**
+
 Shows the camera's current capacity and other information for internal and SD card storage locations.
 
 The following image displays the information the widget displays in Photo Mode.

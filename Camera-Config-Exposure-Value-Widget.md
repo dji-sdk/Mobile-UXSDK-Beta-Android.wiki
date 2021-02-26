@@ -1,4 +1,6 @@
-Camera Config Exposure Value Widget shows the camera's current exposure compensation.
+**(Updated widget in develop branch)**
+
+Camera Config Exposure Value Widget is created using [[Base Camera Config Widget| Base-Camera-Config-Widget]] and shows the camera's current exposure compensation value.
 
 <kbd>[[/images/widgets/cameraconfig/ev/ic_ev_def2.png|EV|width=100px]]</kbd> 
 
@@ -9,69 +11,62 @@ Camera Config Exposure Value Widget shows the camera's current exposure compensa
         android:layout_width="wrap_content"
         android:layout_height="50dp" />
 ```
-### Customizations
+## Customizations
 
-The widget can be customized by the user to serve their purpose and theme.
+The widget can be customized by the user to serve their purpose and theme. It supports all the customizations that its parent [[Base Camera Config Widget| Base-Camera-Config-Widget]] does. The customizations can be done using attributes in XML or programmatically using the APIs.
 
-### Example 
+### XML Example 
 ```xml 
 <dji.ux.beta.visualcamera.widget.cameraconfig.ev.CameraConfigEVWidget
         android:id="@+id/widget_camera_config_ev"
         android:layout_width="wrap_content"
         android:layout_height="50dp" 
         android:background="@color/white"
-        app:uxsdk_evTitleTextColor="@color/black"
-        app:uxsdk_evValueTextColor="@color/uxsdk_blue"/>
+        app:uxsdk_label_text_color="@color/black"
+        app:uxsdk_value_normal_color="@color/blue"/>
 ```
 <kbd>[[/images/widgets/cameraconfig/ev/ic_ev_custom.png|EV|width=100px]]</kbd> 
-
-### Java Example 
-```java
-CameraConfigEVWidget cameraConfigEVWidget = findViewById(R.id.widget_camera_config_ev);
-cameraConfigEVWidget.setBackgroundColor(getResources().getColor(R.color.white));
-cameraConfigEVWidget.setEVTitleTextColor(getResources().getColor(R.color.black));
-cameraConfigEVWidget.setEVValueTextColor(getResources().getColor(R.color.uxsdk_blue));
-```
 
 ### Attributes
 <details open> 
 <summary markdown="span">List of the customizable XML attributes</summary>
 
 * `uxsdk_cameraIndex` - The camera index to which the widget should react.
-* `uxsdk_evTitleTextAppearance` - The text appearance of the title.
-* `uxsdk_evTitleTextSize` - The text size of the title.
-* `uxsdk_evTitleTextColor` - The text color of the title.
-* `uxsdk_evTitleBackgroundDrawable` - The background of the title.
-* `uxsdk_evValueTextAppearance` - The text appearance of the value.
-* `uxsdk_evValueTextSize` - The text size of the value.
-* `uxsdk_evValueTextColor` - The text color of the value.
-* `uxsdk_evValueBackgroundDrawable` - The background of the value.
+* `uxsdk_lensType` - The type of lens to which the widget should react.
+
 </details>
+
+### Kotlin Example 
+```java
+val cameraConfigEVWidget = findViewById<CameraConfigWBWidget>(R.id.widget_camera_config_ev)
+cameraConfigEVWidget.setBackgroundColor(getResources().getColor(R.color.white))
+cameraConfigEVWidget.labelTextColor = getResources().getColor(R.color.black)
+cameraConfigEVWidget.normalValueColor = getResources().getColor(R.color.blue)
+```
+
+### Java Example 
+```java
+CameraConfigEVWidget cameraConfigEVWidget = findViewById(R.id.widget_camera_config_ev);
+cameraConfigEVWidget.setBackgroundColor(getResources().getColor(R.color.white));
+cameraConfigEVWidget.setLabelTextColor(getResources().getColor(R.color.black));
+cameraConfigEVWidget.setNormalValueColor(getResources().getColor(R.color.blue));
+```
+
 
 ### APIs
 <details> 
 <summary markdown="span">List of the customization APIs</summary>
 
-* `void setCameraIndex(@NonNull SettingDefinitions.CameraIndex cameraIndex)` - Set the camera index to which the widget should react.
-* `@NonNull public SettingDefinitions.CameraIndex getCameraIndex()` - Get the camera index to which the widget is reacting
-* `public void setEVTitleTextAppearance(@StyleRes int textAppearance)` - Set the appearance of title text.
-* `public void setEVTitleTextColor(@NonNull ColorStateList colorStateList)` -  Set the color state list of the title text.
-* `@NonNull public ColorStateList getEVTitleTextColors()` - Get the color state list of the title text.
-* `public void setEVTitleTextColor(@ColorInt int color)` -  Set the color of the title text.
-* `@ColorInt public int getEVTitleTextColor()` -  Get the color of the title text.
-* `public void setEVTitleTextSize(@Dimension float textSize)` - Set the size of the title text.
-* `@Dimension public float getEVTitleTextSize()` - Get the current size of the title text.
-* `public void setTitleBackground(@DrawableRes int resourceId)` - Set the background of the title text.
-* `public void setEVTitleTextBackground(@Nullable Drawable drawable)` - Set the background of the title text.
-* `@Nullable public Drawable getEVTitleTextBackground()` - Get the background of the title text.
-* `public void setEVValueTextAppearance(@StyleRes int textAppearance)` - Set the appearance of value text.
-* `public void setEVValueTextColor(@NonNull ColorStateList colorStateList)` -  Set the color state list of the value text.
-* `@NonNull public ColorStateList getEVValueTextColors()` - Get the color state list of the value text.
-* `public void setEVValueTextColor(@ColorInt int color)` -  Set the color of the value text.
-* `@ColorInt public int getEVValueTextColor()` -  Get the color of the value text.
-* `public void setEVValueTextSize(@Dimension float textSize)` - Set the size of the value text.
-* `@Dimension public float getEVValueTextSize()` - Get the current size of the value text.
-* `public void setEVValueTextBackground(@DrawableRes int resourceId)` - Set the background of the value text.
-* `public void setEVValueTextBackground(@Nullable Drawable drawable)` - Set the background of the value text.
-* `@Nullable public Drawable getEVValueTextBackground()` - Get the background of the value text.
+* `var cameraIndex: CameraIndex` - The camera index for which the widget should react.
+* `var lensType: LensType` - The type of the lens the widget is reacting to.
+
 </details>
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. 
+The Camera Config Exposure Value widget provides the following hooks
+1. `ModelState` - Provides hooks for events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class EVStateUpdated(val cameraConfigEVState: CameraConfigEVState) : ModelState()` - Event when camera exposure value state is updated.
+
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.

@@ -1,3 +1,5 @@
+**(Updated widget in develop branch)**
+
 This widget can be used to switch between Shoot Photo Mode and Record Video Mode. There are two states
 
 | Icon | Description |
@@ -10,6 +12,7 @@ This widget can be used to switch between Shoot Photo Mode and Record Video Mode
 ```xml
 <dji.ux.beta.cameracore.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
      android:id="@+id/widget_camera_control_photo_video_switch"
+     android:background="@drawable/uxsdk_background_black_rectangle"
      android:layout_width="100dp"
      android:layout_height="100dp"/>
 ```
@@ -22,19 +25,11 @@ The widget can be customized by the user to serve their purpose and theme.
 ```xml
 <dji.ux.beta.cameracore.widget.cameracontrols.photovideoswitch.PhotoVideoSwitchWidget
      android:id="@+id/widget_camera_control_photo_video_switch"
-     app:photoModeIcon="@drawable/ic_custom_photo_mode"
-     app:videoModeIcon="@drawable/ic_custom_video_mode"
+     android:background="@color/white"
+     app:uxsdk_connectedStateIconColor="@color/green"
      android:layout_width="100dp"
      android:layout_height="100dp"/>
 ```
-### Java Example
-```java
-PhotoVideoSwitchWidget photoVideoSwitchWidget = findViewById(R.id.widget_camera_control_photo_video_switch);
-photoVideoSwitchWidget.setPhotoModeIcon(getResources().getDrawable(R.drawable.ic_custom_photo_mode));
-photoVideoSwitchWidget.setVideoModeIcon(getResources().getDrawable(R.drawable.ic_custom_video_mode));
-```
-
-
 
 | Icon | Description |
 | --- | ----------- |
@@ -45,29 +40,57 @@ photoVideoSwitchWidget.setVideoModeIcon(getResources().getDrawable(R.drawable.ic
 <details> 
 <summary markdown="span">List of the customizable XML attributes</summary>
 
-* `uxsdk_cameraIndex` - The camera index to which the widget should react
-* `uxsdk_iconBackground` - The background of the icon
-* `uxsdk_photoModeIcon` - The icon to be shown for photo mode
-* `uxsdk_videoModeIcon` - The icon to be shown for video mode
+* `uxsdk_cameraIndex` - The camera index to which the widget should react.
+* `uxsdk_iconBackground` - The background of the icon.
+* `uxsdk_connectedStateIconColor` - The color of icon when product is connected.
+* `uxsdk_disconnectedStateIconColor` - The color of icon when product is disconnected.
+* `uxsdk_photoModeIcon` - The icon to be shown for photo mode.
+* `uxsdk_videoModeIcon` - The icon to be shown for video mode.
 
 </details>
+
+### Kotlin Example
+```kotlin
+val photoVideoSwitchWidget: PhotoVideoSwitchWidget = findViewById(R.id.widget_camera_control_photo_video_switch)
+photoVideoSwitchWidget.setBackgroundColor(getResources().getColor(R.color.white))
+photoVideoSwitchWidget.connectedStateIconColor = getResources().getColor(R.color.green)
+```
+
+### Java Example
+```java
+PhotoVideoSwitchWidget photoVideoSwitchWidget = findViewById(R.id.widget_camera_control_photo_video_switch);
+photoVideoSwitchWidget.setBackgroundColor(getResources().getColor(R.color.white));
+photoVideoSwitchWidget.setConnectedStateIconColor(getResources().getColor(R.color.green));
+```
 
 
 ### APIs
 <details>
 <summary markdown="span">List of the customization APIs</summary>
 
-* `public void setCameraIndex(@NonNull CameraIndex cameraIndex)` - set the camera index for which the widget should react
-* `@NonNull public CameraIndex getCameraIndex()` - get the camera index for which the widget is reacting
-* `public void setPhotoModeIcon(@DrawableRes int resourceId)` - Set the icon when the widget is in photo mode
-* `public void setPhotoModeIcon(@Nullable Drawable drawable)` - Set the icon when the widget is in photo mode
-* `@Nullable public Drawable getPhotoModeIcon()` - Get the icon when the widget is in photo mode
+* `var cameraIndex: CameraIndex` - The camera index for which the widget should react.
+* `var lensType: LensType` - The type of the lens the widget is reacting to.
+* `var photoModeIcon: Drawable?` - Icon when the widget is photo mode.
+* `public void setPhotoModeIcon(@DrawableRes int resourceId)` - Set the icon when the widget is in photo mode.
+* `var videoModeIcon: Drawable?` - Icon when the widget is video mode.
 * `public void setVideoModeIcon(@DrawableRes int resourceId)` - Set the icon when the widget is in video mode
-* `public void setVideoModeIcon(@Nullable Drawable drawable)` - Set the icon when the widget is in video mode
-* `@Nullable public Drawable getVideoModeIcon()` - Get the icon when the widget is in video mode
+* `var iconBackground: Drawable?` - Background of the icon.
 * `public void setIconBackground(@DrawableRes int resourceId)` - Set the background of the icon 
-* `public void setIconBackground(@Nullable Drawable drawable)` - Set the background of the icon 
-* `@Nullable public Drawable getIconBackground()` - Get the background of icon
-
+* `var connectedStateIconColor: Int` - Color tint for icon when product is connected.
+* `var disconnectedStateIconColor: Int` - Color tint for icon when product is disconnected.
 
 </details>
+
+### Hooks
+The widget provides hooks for users to add functionality based on state changes in the widget. 
+The Photo Video Switch widget provides two types of hooks
+1. `ModelState` - Provides hooks in events received by the widget from the widget model.
+   * `data class ProductConnected(val isConnected: Boolean) : ModelState()` - Event when product is connected or disconnected.
+   * `data class PhotoVideoSwitchUpdated(val photoVideoSwitchState: PhotoVideoSwitchState) : ModelState()` - Event when photo video switch state is updated.
+
+The user can subscribe to this using `public override fun getWidgetStateUpdate(): Flowable<ModelState>`.
+
+2. `UIState` - Provides hooks in events related to user interaction with the widget.
+   * `object WidgetClicked : UIState()` - Event when widget is clicked.
+
+The user can subscribe to this using `fun getUIStateUpdates(): Flowable<UIState>`.
